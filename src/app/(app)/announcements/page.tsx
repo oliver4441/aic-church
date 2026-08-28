@@ -1,16 +1,45 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 
-const INITIAL = [
-  { id: 1, title: "Thanksgiving Service", body: "Join us for our annual Thanksgiving celebration. Special offering will be received.", author: "Pastor Eli", date: "2h ago", tag: "Service", pinned: true },
-  { id: 2, title: "Youth Retreat Registration", body: "Naivasha retreat, Nov 22-24. Register by Oct 31. KES 3,500 per person.", author: "Youth Leaders", date: "1d ago", tag: "Event", pinned: false },
-  { id: 3, title: "Choir Practice Schedule", body: "Thursday 5-7 PM and Saturday 9-11 AM. All are welcome.", author: "Choir Master", date: "2d ago", tag: "Ministry", pinned: false },
+interface Announcement {
+  id: string;
+  title: string;
+  body: string;
+  author: string;
+  tag: string;
+  pinned: number;
+  created_at: string;
+}
+
+const PLACEHOLDER: Announcement[] = [
+  { id: "1", title: "Thanksgiving Service", body: "Join us for our annual Thanksgiving celebration. Special offering will be received.", author: "Pastor Eli", tag: "Service", pinned: 1, created_at: new Date().toISOString() },
+  { id: "2", title: "Youth Retreat Registration", body: "Naivasha retreat, Nov 22-24. Register by Oct 31. KES 3,500 per person.", author: "Youth Leaders", tag: "Event", pinned: 0, created_at: new Date(Date.now() - 86400000).toISOString() },
+  { id: "3", title: "Choir Practice Schedule", body: "Thursday 5-7 PM and Saturday 9-11 AM. All are welcome.", author: "Choir Master", tag: "Ministry", pinned: 0, created_at: new Date(Date.now() - 172800000).toISOString() },
 ];
 
+function timeAgo(dateStr: string) {
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const h = Math.floor(diff / 3600000);
+  const d = Math.floor(diff / 86400000);
+  if (h < 1) return "Just now";
+  if (h < 24) return `${h}h ago`;
+  if (d < 7) return `${d}d ago`;
+  return new Date(dateStr).toLocaleDateString();
+}
+
 export default function Announcements() {
-  const announcements = INITIAL;
+  const [items, setItems] = useState<Announcement[]>(PLACEHOLDER);
+
+  useEffect(() => {
+    fetch("/api/announcements")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.announcements?.length) setItems(data.announcements);
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">
@@ -25,17 +54,17 @@ export default function Announcements() {
       />
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-4">
-        {announcements.map((a) => (
+        {items.map((a) => (
           <NeoCard key={a.id} className={`p-5 ${a.pinned ? "border-l-4 border-primary" : ""}`}>
-            {a.pinned && (
+            {a.pinned ? (
               <div className="flex items-center gap-1 text-primary text-xs font-semibold mb-2">
                 <span className="material-symbols-outlined text-sm">push_pin</span>
                 Pinned
               </div>
-            )}
+            ) : null}
             <div className="flex items-start gap-2 mb-2">
               <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container">{a.tag}</span>
-              <span className="text-[11px] text-on-surface-variant">{a.date}</span>
+              <span className="text-[11px] text-on-surface-variant">{timeAgo(a.created_at)}</span>
             </div>
             <h3 className="font-semibold text-on-surface text-base mb-2">{a.title}</h3>
             <p className="text-sm text-on-surface-variant leading-relaxed">{a.body}</p>

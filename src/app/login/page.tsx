@@ -42,26 +42,53 @@ export default function Login() {
     if (user) setEmail(user.email);
   }, []);
 
-  const handleSignIn = () => {
+  const handleSignIn = async () => {
     setError("");
-    const user = findUserByEmail(email);
-    if (!user) {
-      setError("No demo account found for this email.");
-      return;
-    }
-    if (password !== DEMO_PASSWORD) {
-      setError(`Demo password is "${DEMO_PASSWORD}"`);
-      return;
-    }
-    // Enforce selected role matches email's role (helpful guard, but allow any if mismatch -> use actual user role)
-    // If user picked a role chip but typed different email, we honor the email's actual role
     setLoading(true);
-    setSession(user);
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(new Event("aic:auth-change"));
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, role: selectedRole }),
+      });
+      const data = await res.json();
+      if (data.user) {
+        const user = { ...data.user, avatar: "" };
+        setSession(user as never);
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new Event("aic:auth-change"));
+        }
+        const home = getHomeForRole(user.role as Role);
+        router.push(home);
+      } else {
+        // Fallback to mock
+        const user = findUserByEmail(email);
+        if (!user) {
+          setError("Sign in failed. Try a demo account below.");
+          return;
+        }
+        setSession(user);
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new Event("aic:auth-change"));
+        }
+        const home = getHomeForRole(user.role);
+        router.push(home);
+      }
+    } catch {
+      const user = findUserByEmail(email);
+      if (!user) {
+        setError("Offline and no matching demo account. Try offline mode with mock creds.");
+        return;
+      }
+      setSession(user);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("aic:auth-change"));
+      }
+      const home = getHomeForRole(user.role);
+      router.push(home);
+    } finally {
+      setLoading(false);
     }
-    const home = getHomeForRole(user.role);
-    router.push(home);
   };
 
   return (
