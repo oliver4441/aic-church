@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 
 const INITIAL = [
   { id: 1, title: "Thanksgiving Service", body: "Join us for our annual Thanksgiving celebration. Special offering will be received.", author: "Pastor Eli", date: "2h ago", tag: "Service", pinned: true },
@@ -11,7 +10,7 @@ const INITIAL = [
 ];
 
 export default function Announcements() {
-  const [announcements = useState(INITIAL);
+  const announcements = INITIAL;
 
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">

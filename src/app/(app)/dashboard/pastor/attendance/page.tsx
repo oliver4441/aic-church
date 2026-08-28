@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -14,7 +13,7 @@ const RECENT_SCANS = [
 ];
 
 export default function QRAttendance() {
-  const [scans = useState(RECENT_SCANS);
+  const scans = RECENT_SCANS;
 
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">
