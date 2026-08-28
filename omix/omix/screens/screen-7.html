@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIC Church - Bible Reading</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#d0d2dc",
+                        "inverse-on-surface": "#e8eaf0",
+                        "secondary": "#6c6e7e",
+                        "surface-tint": "#6366f1",
+                        "on-secondary-fixed": "#1a1b26",
+                        "surface": "#e8eaf0",
+                        "tertiary-fixed": "#ede9fe",
+                        "on-tertiary-fixed-variant": "#5b21b6",
+                        "on-primary-fixed-variant": "#4338ca",
+                        "tertiary-container": "#a78bfa",
+                        "on-secondary": "#ffffff",
+                        "primary": "#6366f1",
+                        "surface-bright": "#edeef4",
+                        "secondary-container": "#d8dae6",
+                        "surface-container-low": "#e5e7ed",
+                        "error-container": "#fee2e2",
+                        "on-primary-container": "#e0e2ff",
+                        "on-surface": "#2e3040",
+                        "on-background": "#2e3040",
+                        "primary-container": "#818cf8",
+                        "on-tertiary-fixed": "#2e1065",
+                        "background": "#e8eaf0",
+                        "surface-dim": "#d4d6dc",
+                        "on-error-container": "#991b1b",
+                        "inverse-surface": "#2e3040",
+                        "surface-container-high": "#dcdee4",
+                        "tertiary": "#7c3aed",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#d6d8de",
+                        "on-primary-fixed": "#1e1b4b",
+                        "on-tertiary-container": "#3b1f63",
+                        "on-secondary-container": "#585a68",
+                        "secondary-fixed": "#d8dae6",
+                        "surface-variant": "#dcdee4",
+                        "on-secondary-fixed-variant": "#404252",
+                        "surface-container-lowest": "#f0f2f8",
+                        "primary-fixed": "#e0e2ff",
+                        "inverse-primary": "#a5b4fc",
+                        "on-surface-variant": "#585a68",
+                        "surface-container": "#e2e4ea",
+                        "primary-fixed-dim": "#a5b4fc",
+                        "secondary-fixed-dim": "#b8baca",
+                        "outline": "#8a8c9a",
+                        "tertiary-fixed-dim": "#c4b5fd",
+                        "error": "#dc2626"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .neo-raised {
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+        }
+        .neo-pressed {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+        .neo-interactive:active {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+            transform: scale(0.98);
+        }
+        /* Hide scrollbar for clean horizontal scrolls */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen pb-24 pt-20 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] flex items-center justify-between px-6 h-16">
+<button class="w-10 h-10 rounded-full bg-background flex items-center justify-center neo-raised neo-interactive transition-all duration-200 group hover:opacity-80">
+<span class="material-symbols-outlined text-primary text-xl font-semibold group-active:scale-90 transition-transform">church</span>
+</button>
+<h1 class="font-headline font-extrabold text-lg text-on-surface tracking-tight text-center">
+            AIC Church
+            <span class="block text-xs font-medium text-on-surface-variant uppercase tracking-widest mt-0.5">Sunday Service</span>
+</h1>
+<button class="w-10 h-10 rounded-full bg-background flex items-center justify-center neo-raised neo-interactive transition-all duration-200 group hover:opacity-80">
+<span class="material-symbols-outlined text-primary text-xl font-semibold group-active:scale-90 transition-transform">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-6 space-y-8 mt-4">
+<!-- Verse of the Day Card -->
+<section class="bg-background rounded-2xl p-6 neo-raised">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-background neo-pressed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h2 class="font-headline font-semibold text-on-surface">Verse of the Day</h2>
+</div>
+<blockquote class="mb-4">
+<p class="text-xl font-medium leading-relaxed text-on-surface italic">
+                    "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."
+                </p>
+</blockquote>
+<div class="flex justify-between items-center mt-6">
+<span class="text-sm font-bold text-primary tracking-wide">John 3:16</span>
+<button class="w-10 h-10 rounded-full bg-background neo-raised neo-interactive flex items-center justify-center text-primary hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined text-lg">share</span>
+</button>
+</div>
+</section>
+<!-- Search Bar -->
+<section>
+<div class="relative flex items-center w-full bg-background rounded-xl h-14 px-4 neo-pressed focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">search</span>
+<input class="flex-1 bg-transparent border-none outline-none text-on-surface font-medium placeholder-on-surface-variant/70 text-sm w-full focus:ring-0" placeholder="Search scripture, topics, or books..." type="text"/>
+<button class="w-8 h-8 rounded-full bg-background neo-raised neo-interactive flex items-center justify-center text-primary ml-2">
+<span class="material-symbols-outlined text-sm">mic</span>
+</button>
+</div>
+</section>
+<!-- Books Library (Bento Grid) -->
+<section class="space-y-6">
+<h3 class="font-headline font-bold text-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu_book</span>
+                Library
+            </h3>
+<!-- Old Testament Horizontal Scroll -->
+<div>
+<h4 class="text-sm font-semibold text-on-surface-variant mb-4 pl-1">Old Testament</h4>
+<div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar px-1">
+<button class="flex-none w-32 h-32 rounded-2xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center gap-2 text-on-surface group">
+<span class="text-primary font-bold text-2xl group-active:scale-95 transition-transform">Gn</span>
+<span class="text-sm font-semibold">Genesis</span>
+</button>
+<button class="flex-none w-32 h-32 rounded-2xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center gap-2 text-on-surface group">
+<span class="text-primary font-bold text-2xl group-active:scale-95 transition-transform">Ex</span>
+<span class="text-sm font-semibold">Exodus</span>
+</button>
+<button class="flex-none w-32 h-32 rounded-2xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center gap-2 text-on-surface group">
+<span class="text-primary font-bold text-2xl group-active:scale-95 transition-transform">Lv</span>
+<span class="text-sm font-semibold">Leviticus</span>
+</button>
+<button class="flex-none w-32 h-32 rounded-2xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center gap-2 text-on-surface group">
+<span class="text-primary font-bold text-2xl group-active:scale-95 transition-transform">Nm</span>
+<span class="text-sm font-semibold">Numbers</span>
+</button>
+</div>
+</div>
+<!-- New Testament Grid -->
+<div>
+<h4 class="text-sm font-semibold text-on-surface-variant mb-4 pl-1">New Testament</h4>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 px-1">
+<button class="h-24 rounded-xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center text-on-surface">
+<span class="text-sm font-bold">Matthew</span>
+</button>
+<button class="h-24 rounded-xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center text-on-surface">
+<span class="text-sm font-bold">Mark</span>
+</button>
+<button class="h-24 rounded-xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center text-on-surface">
+<span class="text-sm font-bold">Luke</span>
+</button>
+<button class="h-24 rounded-xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center text-on-surface">
+<span class="text-sm font-bold">John</span>
+</button>
+<button class="h-24 rounded-xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center text-on-surface">
+<span class="text-sm font-bold">Acts</span>
+</button>
+<button class="h-24 rounded-xl bg-background neo-raised neo-interactive flex flex-col items-center justify-center text-on-surface">
+<span class="text-sm font-bold">Romans</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-background rounded-t-2xl shadow-[0_-6px_12px_rgba(0,0,0,0.05),0_-6px_12px_rgba(255,255,255,0.4)]">
+<!-- Inactive: Program -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined mb-1">event_note</span>
+<span class="font-label text-xs font-medium">Program</span>
+</button>
+<!-- Active: Bible -->
+<button class="flex flex-col items-center justify-center text-primary shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] rounded-xl px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label text-xs font-medium">Bible</span>
+</button>
+<!-- Inactive: Hymns -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined mb-1">library_music</span>
+<span class="font-label text-xs font-medium">Hymns</span>
+</button>
+<!-- Inactive: Notes -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined mb-1">edit_note</span>
+<span class="font-label text-xs font-medium">Notes</span>
+</button>
+</nav>
+</body></html>

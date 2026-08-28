@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Sunday School Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#585a68",
+                    "on-primary-container": "#e0e2ff",
+                    "on-tertiary-container": "#3b1f63",
+                    "primary-fixed-dim": "#a5b4fc",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#d0d2dc",
+                    "on-surface": "#2e3040",
+                    "tertiary-fixed-dim": "#c4b5fd",
+                    "on-secondary-fixed-variant": "#404252",
+                    "on-secondary-container": "#585a68",
+                    "on-tertiary-fixed-variant": "#5b21b6",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#2e1065",
+                    "tertiary-container": "#a78bfa",
+                    "surface-tint": "#6366f1",
+                    "surface-container-highest": "#d6d8de",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#4338ca",
+                    "surface-container-low": "#e5e7ed",
+                    "secondary-fixed": "#d8dae6",
+                    "inverse-on-surface": "#e8eaf0",
+                    "surface-container-high": "#dcdee4",
+                    "primary-container": "#818cf8",
+                    "background": "#e8eaf0",
+                    "inverse-surface": "#2e3040",
+                    "inverse-primary": "#a5b4fc",
+                    "primary": "#6366f1",
+                    "error": "#dc2626",
+                    "secondary-fixed-dim": "#b8baca",
+                    "surface-container-lowest": "#f0f2f8",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dcdee4",
+                    "outline": "#8a8c9a",
+                    "surface-dim": "#d4d6dc",
+                    "tertiary": "#7c3aed",
+                    "secondary": "#6c6e7e",
+                    "on-error-container": "#991b1b",
+                    "tertiary-fixed": "#ede9fe",
+                    "surface-container": "#e2e4ea",
+                    "secondary-container": "#d8dae6",
+                    "on-background": "#2e3040",
+                    "surface-bright": "#edeef4",
+                    "surface": "#e8eaf0",
+                    "primary-fixed": "#e0e2ff",
+                    "error-container": "#fee2e2",
+                    "on-primary-fixed": "#1e1b4b",
+                    "on-secondary-fixed": "#1a1b26"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans", "sans-serif"],
+                    "display": ["Plus Jakarta Sans", "sans-serif"],
+                    "body": ["Plus Jakarta Sans", "sans-serif"],
+                    "label": ["Plus Jakarta Sans", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #e8eaf0;
+            color: #2e3040;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .neo-raised {
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+            background-color: #e8eaf0;
+        }
+        
+        .neo-pressed {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+            background-color: #e8eaf0;
+        }
+        
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 bg-background flex items-center justify-between px-6 h-16 shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] sticky z-40">
+<div class="flex items-center gap-3">
+<button aria-label="Menu" class="w-10 h-10 rounded-full flex items-center justify-center neo-raised active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 text-primary">
+<span class="material-symbols-outlined" data-icon="church">church</span>
+</button>
+<h1 class="font-headline font-semibold text-lg text-on-surface">Sunday Service</h1>
+</div>
+<button aria-label="Profile" class="w-10 h-10 rounded-full flex items-center justify-center neo-raised active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 text-primary">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 md:px-8 pb-32">
+<!-- Welcome Section -->
+<div class="mb-8">
+<h2 class="font-display font-semibold text-2xl text-on-surface mb-2">Good morning, Teacher Sarah</h2>
+<p class="text-on-surface-variant">Here is your Sunday School dashboard for today.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-min">
+<!-- Class Attendance (Large Focus Area) -->
+<div class="col-span-1 md:col-span-8 neo-raised rounded-xl p-6 h-full flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-semibold text-xl text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">checklist</span>
+                        Class Attendance
+                    </h3>
+<span class="text-sm font-medium text-primary bg-primary-container/20 px-3 py-1 rounded-full neo-pressed">15 / 20 Present</span>
+</div>
+<div class="flex-1 overflow-y-auto neo-pressed rounded-xl p-4 space-y-3 max-h-80">
+<!-- Student Row 1 -->
+<div class="flex items-center justify-between p-3 neo-raised rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden neo-pressed p-0.5">
+<img class="w-full h-full object-cover rounded-full" data-alt="A portrait photograph of a young school-age boy with a friendly smile, bright lighting, soft pastel background, high quality, professional portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjk6DOI4DmEPstDGBDJZEF68RqZxUI_sHVUJ_AAAZjPMRgG6wG2tPUYE2lY8umOytDoGv8tsK41C4-1qyPxJA6p0dHinFEqRVZNIvkoqcLpgM-rEJr-1NgNFxZK297uumh4S7qZuTYq3tjRjUaTDpBmXgTR7MbEkUkpgsxFSqOVmKFLB1mMXObpePs7e7XOz-Bsbj4ySA5WD7yLrImH10TLHk-8kX43og55SxknWO8SZCC3afsWDltQg"/>
+</div>
+<div>
+<p class="font-medium text-on-surface">David M.</p>
+<p class="text-xs text-on-surface-variant">Age 8</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary neo-pressed"></div>
+</label>
+</div>
+<!-- Student Row 2 -->
+<div class="flex items-center justify-between p-3 neo-raised rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden neo-pressed p-0.5">
+<img class="w-full h-full object-cover rounded-full" data-alt="A portrait photograph of a young school-age girl with braided hair, bright lighting, soft pastel background, high quality, professional portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoNxjAhR70C9B0f--BfVbg_g5i8YZNUXWSrtVJv5K0llzA388hemvprWGJi05Y59TjNCMNILGkp8x2HrhIbHF2BuumNUYuNj38oVW0xcwEynyi-JwEPPpdJ_ts9OmrPeVVK5FPLL0PTLWb-MCZLcYDCGNGdfBW_NKGBN0wzD2gw-bgoXQbamkzpQvtTG3FVCKkmbLRu8IjTQBycYRK74DQBcpZxPnPULztQuQqGNX0dwly_x9GbgsXyg"/>
+</div>
+<div>
+<p class="font-medium text-on-surface">Ruth K.</p>
+<p class="text-xs text-on-surface-variant">Age 7</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary neo-pressed"></div>
+</label>
+</div>
+<!-- Student Row 3 -->
+<div class="flex items-center justify-between p-3 neo-raised rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full flex items-center justify-center neo-pressed bg-surface-container-low">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<div>
+<p class="font-medium text-on-surface">Samuel T.</p>
+<p class="text-xs text-on-surface-variant">Age 8</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary neo-pressed"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Lesson Plan (Medium Focus) -->
+<div class="col-span-1 md:col-span-4 neo-raised rounded-xl p-6 flex flex-col">
+<h3 class="font-headline font-semibold text-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-weight="fill">menu_book</span>
+                    Today's Lesson
+                </h3>
+<div class="neo-pressed rounded-xl p-5 mb-4 flex-1">
+<h4 class="font-medium text-on-surface text-lg mb-1">The Good Samaritan</h4>
+<p class="text-sm text-primary mb-3 font-medium">Luke 10:25-37</p>
+<p class="text-sm text-on-surface-variant line-clamp-3 mb-4">
+                        Teaching children about showing kindness and mercy to everyone, regardless of who they are.
+                    </p>
+<div class="space-y-2 mt-auto">
+<div class="flex items-center gap-2 text-sm text-on-surface">
+<span class="material-symbols-outlined text-lg text-secondary">schedule</span>
+                            10:00 AM - 11:30 AM
+                        </div>
+<div class="flex items-center gap-2 text-sm text-on-surface">
+<span class="material-symbols-outlined text-lg text-secondary">location_on</span>
+                            Room 3B
+                        </div>
+</div>
+</div>
+<button class="w-full py-3 neo-raised rounded-lg font-medium text-primary flex items-center justify-center gap-2 hover:opacity-80 active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                    View Full Plan
+                </button>
+</div>
+<!-- Resource Downloads -->
+<div class="col-span-1 md:col-span-4 neo-raised rounded-xl p-6">
+<h3 class="font-headline font-semibold text-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">download</span>
+                    Resources
+                </h3>
+<div class="space-y-4">
+<a class="flex items-center justify-between p-3 neo-raised rounded-lg active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 neo-pressed rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<p class="font-medium text-on-surface text-sm">Coloring Sheet</p>
+<p class="text-xs text-on-surface-variant">PDF • 1.2 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">download</span>
+</a>
+<a class="flex items-center justify-between p-3 neo-raised rounded-lg active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 neo-pressed rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">auto_stories</span>
+</div>
+<div>
+<p class="font-medium text-on-surface text-sm">Story Guide</p>
+<p class="text-xs text-on-surface-variant">PDF • 3.4 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary transition-colors">download</span>
+</a>
+</div>
+</div>
+<!-- Parent Communications -->
+<div class="col-span-1 md:col-span-4 neo-raised rounded-xl p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline font-semibold text-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">forum</span>
+                        Messages
+                    </h3>
+<span class="w-6 h-6 neo-raised rounded-full flex items-center justify-center text-xs font-bold text-primary">2</span>
+</div>
+<div class="space-y-4">
+<div class="neo-pressed rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<p class="font-medium text-sm text-on-surface">Mrs. Kimani (Ruth's Mom)</p>
+<span class="text-xs text-on-surface-variant">10m ago</span>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2">Ruth might be a little late today, we are stuck in traffic.</p>
+</div>
+<button class="w-full py-2.5 neo-raised rounded-lg font-medium text-primary text-sm flex items-center justify-center gap-2 hover:opacity-80 active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all">
+<span class="material-symbols-outlined text-sm">edit_square</span>
+                        New Message
+                    </button>
+</div>
+</div>
+<!-- Birthdays -->
+<div class="col-span-1 md:col-span-4 neo-raised rounded-xl p-6">
+<h3 class="font-headline font-semibold text-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-weight="fill">cake</span>
+                    Upcoming Birthdays
+                </h3>
+<div class="neo-pressed rounded-xl p-4 flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden neo-raised p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="A portrait photograph of a young school-age boy smiling widely, wearing a party hat, bright lighting, festive background, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnO4sLni3DNczquqg1y3LLIyVU3j-q25xX7mCZEhmNNAPHbXAZiUYu9N6ozn3z6YYl1ksb_26-LMursLvryQoVavMt-dukI4QBdkn7cCOXOSOfSJEKg_67MYAPI-OKV5Kd4pI-0tm5U6EzxjbAt4onSJzdYimwr950tGjcrNFngTM3EbL5mr95UzrcJl28RZdp-WkItG4eGDvqC8Nraw4dBlkJScXOywbHSRDyo_ZYnyW4aIAKFRWeXw"/>
+</div>
+<div>
+<p class="font-medium text-on-surface text-lg">Daniel W.</p>
+<p class="text-primary font-medium text-sm">Turns 9 • Tomorrow</p>
+<button class="mt-2 text-xs text-on-surface bg-background neo-raised px-3 py-1.5 rounded-full active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)]">
+                            Send Wish
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only per rules) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-background flex justify-around items-center px-4 py-3 pb-safe shadow-[0_-6px_12px_rgba(0,0,0,0.05),0_-6px_12px_rgba(255,255,255,0.4)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] rounded-xl px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="event_note" data-weight="fill">event_note</span>
+<span class="font-label text-xs font-medium">Program</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="menu_book">menu_book</span>
+<span class="font-label text-xs font-medium">Bible</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="library_music">library_music</span>
+<span class="font-label text-xs font-medium">Hymns</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="edit_note">edit_note</span>
+<span class="font-label text-xs font-medium">Notes</span>
+</a>
+</nav>
+</body></html>

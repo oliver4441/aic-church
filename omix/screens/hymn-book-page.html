@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hymn Book - AIC Church</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#d0d2dc",
+                        "inverse-on-surface": "#e8eaf0",
+                        "secondary": "#6c6e7e",
+                        "surface-tint": "#6366f1",
+                        "on-secondary-fixed": "#1a1b26",
+                        "surface": "#e8eaf0",
+                        "tertiary-fixed": "#ede9fe",
+                        "on-tertiary-fixed-variant": "#5b21b6",
+                        "on-primary-fixed-variant": "#4338ca",
+                        "tertiary-container": "#a78bfa",
+                        "on-secondary": "#ffffff",
+                        "primary": "#6366f1",
+                        "surface-bright": "#edeef4",
+                        "secondary-container": "#d8dae6",
+                        "surface-container-low": "#e5e7ed",
+                        "error-container": "#fee2e2",
+                        "on-primary-container": "#e0e2ff",
+                        "on-surface": "#2e3040",
+                        "on-background": "#2e3040",
+                        "primary-container": "#818cf8",
+                        "on-tertiary-fixed": "#2e1065",
+                        "background": "#e8eaf0",
+                        "surface-dim": "#d4d6dc",
+                        "on-error-container": "#991b1b",
+                        "inverse-surface": "#2e3040",
+                        "surface-container-high": "#dcdee4",
+                        "tertiary": "#7c3aed",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#d6d8de",
+                        "on-primary-fixed": "#1e1b4b",
+                        "on-tertiary-container": "#3b1f63",
+                        "on-secondary-container": "#585a68",
+                        "secondary-fixed": "#d8dae6",
+                        "surface-variant": "#dcdee4",
+                        "on-secondary-fixed-variant": "#404252",
+                        "surface-container-lowest": "#f0f2f8",
+                        "primary-fixed": "#e0e2ff",
+                        "inverse-primary": "#a5b4fc",
+                        "on-surface-variant": "#585a68",
+                        "surface-container": "#e2e4ea",
+                        "primary-fixed-dim": "#a5b4fc",
+                        "secondary-fixed-dim": "#b8baca",
+                        "outline": "#8a8c9a",
+                        "tertiary-fixed-dim": "#c4b5fd",
+                        "error": "#dc2626"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-background text-primary font-body font-semibold text-on-surface text-xl font-semibold w-full top-0 shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] flex items-center justify-between px-6 h-16 fixed z-50">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:opacity-80 transition-opacity active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] text-primary">
+<span class="material-symbols-outlined">church</span>
+</button>
+<span class="font-semibold text-lg text-on-surface tracking-tight">Sunday Service</span>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:opacity-80 transition-opacity active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto flex flex-col gap-8">
+<!-- Header -->
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl font-headline font-bold text-on-surface tracking-tight">AIC Church Hymns</h1>
+<p class="text-on-surface-variant text-sm font-medium">Praise and worship resources</p>
+</div>
+<!-- Search Bar (Inset Neomorphic) -->
+<div class="w-full h-14 rounded-xl bg-background shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex items-center px-4 overflow-hidden focus-within:ring-2 focus-within:ring-primary/20 transition-shadow">
+<span class="material-symbols-outlined text-outline mr-3">search</span>
+<input class="w-full h-full bg-transparent border-none focus:outline-none focus:ring-0 text-on-surface placeholder-outline font-medium" placeholder="Search hymns by number or title..." type="text"/>
+</div>
+<!-- Hymn Books Grid -->
+<section class="flex flex-col gap-4">
+<h2 class="text-lg font-headline font-semibold text-on-surface">Collections</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Book Card 1 -->
+<button class="group bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] rounded-2xl p-5 flex flex-col gap-4 active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 text-left">
+<div class="w-12 h-12 rounded-xl bg-background shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">book</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Tenzi za Rohoni</h3>
+<p class="text-on-surface-variant text-sm mt-1">Swahili Hymnal Collection</p>
+</div>
+</button>
+<!-- Book Card 2 -->
+<button class="group bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] rounded-2xl p-5 flex flex-col gap-4 active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 text-left">
+<div class="w-12 h-12 rounded-xl bg-background shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors">Golden Bells</h3>
+<p class="text-on-surface-variant text-sm mt-1">English Hymns and Songs</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Recent Hymns List -->
+<section class="flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<h2 class="text-lg font-headline font-semibold text-on-surface">Recent Hymns</h2>
+<button class="text-sm font-medium text-primary hover:text-primary-fixed-dim transition-colors">View All</button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- List Item 1 -->
+<button class="w-full bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] rounded-xl p-4 flex items-center justify-between active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-background shadow-[inset_2px_2px_5px_rgba(0,0,0,0.05),inset_-2px_-2px_5px_rgba(255,255,255,0.5)] flex items-center justify-center font-bold text-primary text-sm">
+                            23
+                        </div>
+<div class="text-left">
+<h4 class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors">Bwana U Sehemu Yangu</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Tenzi za Rohoni</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- List Item 2 -->
+<button class="w-full bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] rounded-xl p-4 flex items-center justify-between active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-background shadow-[inset_2px_2px_5px_rgba(0,0,0,0.05),inset_-2px_-2px_5px_rgba(255,255,255,0.5)] flex items-center justify-center font-bold text-tertiary text-sm">
+                            154
+                        </div>
+<div class="text-left">
+<h4 class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors">Rock of Ages</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Golden Bells</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- List Item 3 -->
+<button class="w-full bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] rounded-xl p-4 flex items-center justify-between active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-background shadow-[inset_2px_2px_5px_rgba(0,0,0,0.05),inset_-2px_-2px_5px_rgba(255,255,255,0.5)] flex items-center justify-center font-bold text-primary text-sm">
+                            48
+                        </div>
+<div class="text-left">
+<h4 class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors">Cha Kutumaini Sina</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Tenzi za Rohoni</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden bg-background shadow-[0_-6px_12px_rgba(0,0,0,0.05),0_-6px_12px_rgba(255,255,255,0.4)] fixed bottom-0 w-full rounded-t-xl z-50 flex justify-around items-center px-4 py-3 pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary">event_note</span>
+<span class="font-label text-xs font-medium">Program</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary">menu_book</span>
+<span class="font-label text-xs font-medium">Bible</span>
+</button>
+<!-- Active Tab: Hymns -->
+<button class="flex flex-col items-center justify-center text-primary shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] rounded-xl px-4 py-2 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-label text-xs font-medium">Hymns</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 duration-150 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary">edit_note</span>
+<span class="font-label text-xs font-medium">Notes</span>
+</button>
+</nav>
+</body></html>

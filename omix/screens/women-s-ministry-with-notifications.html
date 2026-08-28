@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Women's Ministry Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#585a68",
+                        "on-primary-container": "#e0e2ff",
+                        "on-tertiary-container": "#3b1f63",
+                        "primary-fixed-dim": "#a5b4fc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#d0d2dc",
+                        "on-surface": "#2e3040",
+                        "tertiary-fixed-dim": "#c4b5fd",
+                        "on-secondary-fixed-variant": "#404252",
+                        "on-secondary-container": "#585a68",
+                        "on-tertiary-fixed-variant": "#5b21b6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#2e1065",
+                        "tertiary-container": "#a78bfa",
+                        "surface-tint": "#6366f1",
+                        "surface-container-highest": "#d6d8de",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#4338ca",
+                        "surface-container-low": "#e5e7ed",
+                        "secondary-fixed": "#d8dae6",
+                        "inverse-on-surface": "#e8eaf0",
+                        "surface-container-high": "#dcdee4",
+                        "primary-container": "#818cf8",
+                        "background": "#e8eaf0",
+                        "inverse-surface": "#2e3040",
+                        "inverse-primary": "#a5b4fc",
+                        "primary": "#6366f1",
+                        "error": "#dc2626",
+                        "secondary-fixed-dim": "#b8baca",
+                        "surface-container-lowest": "#f0f2f8",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dcdee4",
+                        "outline": "#8a8c9a",
+                        "surface-dim": "#d4d6dc",
+                        "tertiary": "#7c3aed",
+                        "secondary": "#6c6e7e",
+                        "on-error-container": "#991b1b",
+                        "tertiary-fixed": "#ede9fe",
+                        "surface-container": "#e2e4ea",
+                        "secondary-container": "#d8dae6",
+                        "on-background": "#2e3040",
+                        "surface-bright": "#edeef4",
+                        "surface": "#e8eaf0",
+                        "primary-fixed": "#e0e2ff",
+                        "error-container": "#fee2e2",
+                        "on-primary-fixed": "#1e1b4b",
+                        "on-secondary-fixed": "#1a1b26"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    boxShadow: {
+                        'neo-raised': '6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6)',
+                        'neo-pressed': 'inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5)',
+                        'neo-nav-up': '0 -6px 12px rgba(0,0,0,0.05), 0 -6px 12px rgba(255,255,255,0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Utility for consistent Neomorphic surfaces */
+        .surface-neo {
+            background-color: theme('colors.background');
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body antialiased min-h-screen pb-24 md:pb-8 flex flex-col items-center">
+<!-- Top App Bar (From JSON) -->
+<header class="w-full top-0 sticky z-50 bg-background shadow-neo-raised">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-7xl mx-auto">
+<button aria-label="Menu" class="text-primary hover:opacity-80 transition-opacity active:shadow-neo-pressed rounded-full p-2 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">church</span>
+</button>
+<h1 class="text-xl font-bold font-headline text-primary tracking-tight">Sunday Service</h1>
+<button aria-label="Profile" class="text-primary hover:opacity-80 transition-opacity active:shadow-neo-pressed rounded-full p-2 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-background"></span></button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+<!-- Dashboard Header -->
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl md:text-4xl font-headline font-bold text-on-surface">Women's Ministry Dashboard</h2>
+<p class="text-on-surface-variant font-medium">Welcome back, Sarah. Here's your ministry overview.</p>
+</div><div class="surface-neo shadow-neo-raised rounded-2xl p-4 border-l-4 border-primary flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-bold text-on-surface">Ministry Alerts</h3>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">New</span>
+</div>
+<p class="text-sm text-on-surface-variant">Pastoral Note: The annual Women's Retreat registration is now open. Early bird ends this Sunday.</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(180px,auto)]">
+<!-- Quick Stats (Spans full width mobile, 8 cols desktop) -->
+<div class="col-span-1 md:col-span-8 surface-neo shadow-neo-raised rounded-2xl p-6 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-semibold text-on-surface">Ministry Overview</h3>
+<span class="material-symbols-outlined text-tertiary">trending_up</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-full">
+<div class="surface-neo shadow-neo-pressed rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="text-2xl font-bold text-on-surface">142</span>
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-wider">Total Members</span>
+</div>
+<div class="surface-neo shadow-neo-pressed rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-2xl font-bold text-on-surface">8</span>
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-wider">Small Groups</span>
+</div>
+<div class="surface-neo shadow-neo-pressed rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<span class="text-2xl font-bold text-on-surface">85%</span>
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-wider">Avg. Attendance</span>
+</div>
+<div class="surface-neo shadow-neo-pressed rounded-xl p-4 flex flex-col items-center justify-center text-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span class="text-2xl font-bold text-on-surface">12</span>
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-wider">New Visitors</span>
+</div>
+</div>
+</div>
+<!-- Submit Outreach Report Card (Spans 4 cols desktop) -->
+<div class="col-span-1 md:col-span-4 surface-neo shadow-neo-raised rounded-2xl p-6 flex flex-col justify-between group cursor-pointer hover:opacity-90 transition-opacity active:shadow-neo-pressed relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-colors"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="w-12 h-12 surface-neo shadow-neo-raised rounded-full flex items-center justify-center text-primary group-active:shadow-neo-pressed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_add</span>
+</div>
+<div>
+<h3 class="text-xl font-semibold text-on-surface">Submit Report</h3>
+<p class="text-sm text-on-surface-variant mt-1">File your weekly outreach and visitation summaries.</p>
+</div>
+</div>
+<div class="flex items-center text-primary font-medium mt-6 relative z-10">
+<span>Start Report</span>
+<span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Upcoming Ministry Meeting (Spans 6 cols desktop) -->
+<div class="col-span-1 md:col-span-6 surface-neo shadow-neo-raised rounded-2xl p-6 flex flex-col gap-4">
+<div class="flex justify-between items-center pb-2 border-b border-surface-container-high/50">
+<h3 class="text-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">event</span>
+                        Ministry Meeting
+                    </h3>
+<span class="text-xs font-bold px-3 py-1 rounded-full surface-neo shadow-neo-pressed text-tertiary">THIS WEEK</span>
+</div>
+<div class="flex flex-col md:flex-row gap-6 mt-2 items-center">
+<div class="w-full md:w-32 h-32 rounded-xl surface-neo shadow-neo-pressed flex flex-col items-center justify-center text-primary shrink-0 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+<span class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">OCT</span>
+<span class="text-4xl font-headline font-bold">24</span>
+<span class="text-xs font-medium mt-1">Thursday</span>
+</div>
+<div class="flex flex-col gap-3 flex-1 w-full">
+<h4 class="text-xl font-bold text-on-surface">Quarterly Leadership Sync</h4>
+<div class="flex flex-col gap-2 text-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>6:00 PM - 8:00 PM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>Fellowship Hall Room B</span>
+</div>
+</div>
+<div class="mt-2 flex gap-3">
+<button class="flex-1 py-2 px-4 rounded-xl surface-neo shadow-neo-raised text-primary font-semibold text-sm active:shadow-neo-pressed transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">edit_calendar</span>
+                                Agenda
+                            </button>
+<button class="flex-1 py-2 px-4 rounded-xl surface-neo shadow-neo-pressed text-on-surface-variant font-semibold text-sm hover:text-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">notifications_active</span>
+                                Remind
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Member Follow-up List (Spans 6 cols desktop) -->
+<div class="col-span-1 md:col-span-6 surface-neo shadow-neo-raised rounded-2xl p-6 flex flex-col gap-4">
+<div class="flex justify-between items-center pb-2 border-b border-surface-container-high/50">
+<h3 class="text-lg font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">contact_phone</span>
+                        Member Follow-up
+                    </h3>
+<button class="text-primary p-1 rounded-full hover:shadow-neo-pressed transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto pr-2 hide-scrollbar h-[200px]">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-xl surface-neo shadow-neo-pressed hover:shadow-neo-raised transition-shadow cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full surface-neo shadow-neo-raised flex items-center justify-center text-primary font-bold">
+                                EK
+                            </div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface text-sm">Esther Kamau</span>
+<span class="text-xs text-on-surface-variant">Missed 2 weeks • Requested prayer</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary group-hover:shadow-neo-pressed transition-all">
+<span class="material-symbols-outlined text-sm">call</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-xl surface-neo shadow-neo-pressed hover:shadow-neo-raised transition-shadow cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full surface-neo shadow-neo-raised flex items-center justify-center text-tertiary font-bold">
+                                MN
+                            </div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface text-sm">Mary Ndung'u</span>
+<span class="text-xs text-on-surface-variant">New mother • Meal train</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary group-hover:shadow-neo-pressed transition-all">
+<span class="material-symbols-outlined text-sm">message</span>
+</button>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-3 rounded-xl surface-neo shadow-neo-pressed hover:shadow-neo-raised transition-shadow cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full surface-neo shadow-neo-raised flex items-center justify-center text-on-surface font-bold">
+                                RW
+                            </div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface text-sm">Ruth Wanjiku</span>
+<span class="text-xs text-on-surface-variant">First time visitor follow-up</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-primary group-hover:shadow-neo-pressed transition-all">
+<span class="material-symbols-outlined text-sm">call</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Small Group Management (Full width) -->
+<div class="col-span-1 md:col-span-12 surface-neo shadow-neo-raised rounded-2xl p-6 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h3 class="text-xl font-semibold text-on-surface">Small Group Health</h3>
+<button class="px-4 py-2 rounded-xl surface-neo shadow-neo-raised text-primary font-medium text-sm active:shadow-neo-pressed transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Group
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Group Card 1 -->
+<div class="surface-neo shadow-neo-pressed rounded-xl p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full surface-neo shadow-neo-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">local_florist</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Joyful Hearts</h4>
+<p class="text-xs text-on-surface-variant">Leader: Sister Grace</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+<div class="mt-2">
+<div class="flex justify-between text-xs text-on-surface-variant mb-1">
+<span>Attendance Target</span>
+<span class="font-medium text-on-surface">92%</span>
+</div>
+<div class="w-full h-2 rounded-full surface-neo shadow-neo-pressed overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[92%] shadow-[0_0_10px_rgba(99,102,241,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Group Card 2 -->
+<div class="surface-neo shadow-neo-pressed rounded-xl p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full surface-neo shadow-neo-raised flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Women of Faith</h4>
+<p class="text-xs text-on-surface-variant">Leader: Mama Jane</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+</div>
+<div class="mt-2">
+<div class="flex justify-between text-xs text-on-surface-variant mb-1">
+<span>Attendance Target</span>
+<span class="font-medium text-on-surface">78%</span>
+</div>
+<div class="w-full h-2 rounded-full surface-neo shadow-neo-pressed overflow-hidden">
+<div class="h-full bg-tertiary rounded-full w-[78%] shadow-[0_0_10px_rgba(124,58,237,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Group Card 3 -->
+<div class="surface-neo shadow-neo-pressed rounded-xl p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full surface-neo shadow-neo-raised flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">wb_twilight</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Morning Dew</h4>
+<p class="text-xs text-on-surface-variant">Leader: Sarah M.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error text-sm">error</span>
+</div>
+<div class="mt-2">
+<div class="flex justify-between text-xs text-on-surface-variant mb-1">
+<span>Attendance Target</span>
+<span class="font-medium text-on-surface">45%</span>
+</div>
+<div class="w-full h-2 rounded-full surface-neo shadow-neo-pressed overflow-hidden">
+<div class="h-full bg-on-surface-variant rounded-full w-[45%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (From JSON, modified for Intent: Dashboard/Program) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-background shadow-neo-nav-up md:hidden rounded-t-xl">
+<!-- Active: Program/Dashboard -->
+<button class="flex flex-col items-center justify-center text-primary shadow-neo-pressed rounded-xl px-4 py-2 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label text-xs font-medium">Program</span>
+</button>
+<!-- Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<span class="font-label text-xs font-medium">Bible</span>
+</button>
+<!-- Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">library_music</span>
+<span class="font-label text-xs font-medium">Hymns</span>
+</button>
+<!-- Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">edit_note</span>
+<span class="font-label text-xs font-medium">Notes</span>
+</button>
+</nav>
+<!-- SafeArea utility for iOS -->
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 1rem); }
+    </style>
+</body></html>

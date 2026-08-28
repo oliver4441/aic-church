@@ -1,0 +1,19 @@
+name = "aic-church"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+[vars]
+NEXT_PUBLIC_APP_NAME = "AIC Church"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aic-church-db"
+database_id = "6084507d-4854-4839-990c-6357c7af4a2e"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "aic-church-media"
+
+[upload_source_maps]
+include = []

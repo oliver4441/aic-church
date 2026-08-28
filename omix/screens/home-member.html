@@ -1,0 +1,212 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Grace Community - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#5b21b6",
+                      "on-tertiary-container": "#3b1f63",
+                      "tertiary": "#7c3aed",
+                      "on-error-container": "#991b1b",
+                      "surface-dim": "#d4d6dc",
+                      "primary": "#6366f1",
+                      "background": "#e8eaf0",
+                      "outline-variant": "#d0d2dc",
+                      "on-secondary-container": "#585a68",
+                      "surface-tint": "#6366f1",
+                      "primary-fixed": "#e0e2ff",
+                      "on-background": "#2e3040",
+                      "secondary-container": "#d8dae6",
+                      "on-secondary-fixed": "#1a1b26",
+                      "on-primary": "#ffffff",
+                      "secondary": "#6c6e7e",
+                      "on-primary-fixed-variant": "#4338ca",
+                      "on-surface": "#2e3040",
+                      "surface-container": "#e2e4ea",
+                      "surface-bright": "#edeef4",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#d8dae6",
+                      "surface-container-low": "#e5e7ed",
+                      "secondary-fixed-dim": "#b8baca",
+                      "tertiary-fixed": "#ede9fe",
+                      "surface-container-high": "#dcdee4",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2e3040",
+                      "on-primary-container": "#e0e2ff",
+                      "inverse-primary": "#a5b4fc",
+                      "surface-container-highest": "#d6d8de",
+                      "primary-fixed-dim": "#a5b4fc",
+                      "tertiary-container": "#a78bfa",
+                      "surface": "#e8eaf0",
+                      "inverse-on-surface": "#e8eaf0",
+                      "surface-variant": "#dcdee4",
+                      "on-tertiary-fixed": "#2e1065",
+                      "on-surface-variant": "#585a68",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#404252",
+                      "outline": "#8a8c9a",
+                      "error": "#dc2626",
+                      "tertiary-fixed-dim": "#c4b5fd",
+                      "primary-container": "#818cf8",
+                      "on-primary-fixed": "#1e1b4b",
+                      "surface-container-lowest": "#f0f2f8",
+                      "error-container": "#fee2e2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.5rem",
+                      "lg": "1rem",
+                      "xl": "1.5rem",
+                      "2xl": "2rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "display": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .neo-raised {
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+        }
+        .neo-pressed {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+        .neo-interactive:active {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+            transform: scale(0.98);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen pb-28">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background text-primary font-body font-semibold text-on-surface shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] flex justify-between items-center px-6 py-4 z-40">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">church</span>
+<h1 class="text-lg font-headline font-semibold text-primary tracking-tight">AIC Church</h1>
+</div>
+<button class="w-10 h-10 rounded-full bg-background neo-raised neo-interactive flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="px-6 pt-8 max-w-2xl mx-auto flex flex-col gap-8">
+<!-- Greeting -->
+<section>
+<h2 class="text-3xl font-headline font-semibold text-on-surface mb-1">Good morning, Sarah</h2>
+<p class="text-on-surface-variant font-medium">Sunday, October 15th</p>
+</section>
+<!-- Verse of the Day (Neomorphic Card) -->
+<section class="bg-background rounded-2xl p-6 neo-raised">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-xl">auto_stories</span>
+<h3 class="font-semibold text-sm tracking-wide uppercase">Verse of the Day</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-background neo-raised neo-interactive flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">share</span>
+</button>
+</div>
+<p class="text-lg italic text-on-surface mb-3 leading-relaxed">
+                "For I know the plans I have for you, declares the Lord, plans for welfare and not for evil, to give you a future and a hope."
+            </p>
+<p class="text-sm font-semibold text-on-surface-variant text-right">— Jeremiah 29:11</p>
+</section>
+<!-- Quick Actions (Bento-style Neomorphic Buttons) -->
+<section class="grid grid-cols-3 gap-4">
+<button class="bg-background rounded-xl p-4 flex flex-col items-center justify-center gap-2 neo-raised neo-interactive text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">event</span>
+<span class="text-xs font-semibold">Events</span>
+</button>
+<button class="bg-background rounded-xl p-4 flex flex-col items-center justify-center gap-2 neo-raised neo-interactive text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+<span class="text-xs font-semibold">Giving</span>
+</button>
+<button class="bg-background rounded-xl p-4 flex flex-col items-center justify-center gap-2 neo-raised neo-interactive text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">diversity_3</span>
+<span class="text-xs font-semibold">Ministries</span>
+</button>
+</section>
+<!-- Today's Service -->
+<section class="bg-background rounded-3xl p-5 neo-raised flex flex-col gap-4">
+<div class="h-40 rounded-2xl overflow-hidden relative neo-pressed">
+<img class="w-full h-full object-cover opacity-90 mix-blend-multiply" data-alt="A softly lit, modern contemporary church sanctuary setting prepared for Sunday worship. High-key lighting, cool gray and white tones, reflecting a serene and welcoming atmosphere. The stage is clean and minimal, bathed in warm, diffused light. Neomorphic and clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjIU4fFRG3ReUXETyiasOQ0494kdj9FAEQEUF45oL_UAOfVJgHbF7WXZVxBp9Cmca5TDjpiqdWFumoqiyIJddTZajFKLYunGYPuuVSDlmY684n0AAhBFi1v2HBCmh_38JADfqUa78ihYH8OnaJ-KtnNyAhViGydbp-rzatZNoUsp0QMhR4ZdYkKr-b-omp-C47SK-l9jXsRmHCgyFQu9ZtVcjV3btn6bTBDn0LhM_ngGaT-af8r2ig3Q">
+<div class="absolute top-3 left-3 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Live Now
+                </div>
+</div>
+<div class="flex flex-col gap-1 px-2">
+<h3 class="text-xl font-headline font-semibold text-on-surface">Sunday Morning Worship</h3>
+<p class="text-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 10:00 AM - 11:30 AM
+                </p>
+</div>
+<button class="mt-2 w-full bg-background rounded-xl py-3.5 neo-raised neo-interactive font-semibold text-primary flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_circle</span>
+                Join Live Stream
+            </button>
+</section>
+<!-- Upcoming Event -->
+<section class="bg-background rounded-2xl p-5 neo-raised flex items-center gap-4">
+<div class="w-16 h-16 rounded-xl bg-background neo-pressed flex flex-col items-center justify-center text-primary">
+<span class="text-sm font-bold uppercase">Oct</span>
+<span class="text-xl font-headline font-bold">18</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-semibold text-on-surface text-base">Youth Fellowship Night</h4>
+<p class="text-sm text-on-surface-variant mt-0.5">Main Hall • 7:00 PM</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-background neo-raised neo-interactive flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl shadow-[0_-6px_12px_rgba(0,0,0,0.05),0_-6px_12px_rgba(255,255,255,0.4)] fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-background md:hidden">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] rounded-xl px-3 py-2 w-16 h-14 transition-all" href="#">
+<span class="material-symbols-outlined mb-1 text-xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<!-- Church (Inactive) -->
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-2 w-16 h-14 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">account_balance</span>
+<span class="font-label text-[10px] font-medium tracking-wide">Church</span>
+</a>
+<!-- Worship (Inactive) -->
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-2 w-16 h-14 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">auto_awesome</span>
+<span class="font-label text-[10px] font-medium tracking-wide">Worship</span>
+</a>
+<!-- Youth (Inactive) -->
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-2 w-16 h-14 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">groups</span>
+<span class="font-label text-[10px] font-medium tracking-wide">Youth</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-secondary px-3 py-2 w-16 h-14 hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">person</span>
+<span class="font-label text-[10px] font-medium tracking-wide">Profile</span>
+</a>
+</nav>
+
+
+</body></html>

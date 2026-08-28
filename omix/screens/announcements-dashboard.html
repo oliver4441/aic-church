@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Announcements Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#585a68",
+                        "on-primary-container": "#e0e2ff",
+                        "on-tertiary-container": "#3b1f63",
+                        "primary-fixed-dim": "#a5b4fc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#d0d2dc",
+                        "on-surface": "#2e3040",
+                        "tertiary-fixed-dim": "#c4b5fd",
+                        "on-secondary-fixed-variant": "#404252",
+                        "on-secondary-container": "#585a68",
+                        "on-tertiary-fixed-variant": "#5b21b6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#2e1065",
+                        "tertiary-container": "#a78bfa",
+                        "surface-tint": "#6366f1",
+                        "surface-container-highest": "#d6d8de",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#4338ca",
+                        "surface-container-low": "#e5e7ed",
+                        "secondary-fixed": "#d8dae6",
+                        "inverse-on-surface": "#e8eaf0",
+                        "surface-container-high": "#dcdee4",
+                        "primary-container": "#818cf8",
+                        "background": "#e8eaf0",
+                        "inverse-surface": "#2e3040",
+                        "inverse-primary": "#a5b4fc",
+                        "primary": "#6366f1",
+                        "error": "#dc2626",
+                        "secondary-fixed-dim": "#b8baca",
+                        "surface-container-lowest": "#f0f2f8",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dcdee4",
+                        "outline": "#8a8c9a",
+                        "surface-dim": "#d4d6dc",
+                        "tertiary": "#7c3aed",
+                        "secondary": "#6c6e7e",
+                        "on-error-container": "#991b1b",
+                        "tertiary-fixed": "#ede9fe",
+                        "surface-container": "#e2e4ea",
+                        "secondary-container": "#d8dae6",
+                        "on-background": "#2e3040",
+                        "surface-bright": "#edeef4",
+                        "surface": "#e8eaf0",
+                        "primary-fixed": "#e0e2ff",
+                        "error-container": "#fee2e2",
+                        "on-primary-fixed": "#1e1b4b",
+                        "on-secondary-fixed": "#1a1b26"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    "boxShadow": {
+                        "neo-raised": "6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6)",
+                        "neo-inset": "inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e8eaf0; /* Using background color */
+        }
+        
+        /* Neomorphic Utility Classes overrides for custom shadows not fully supported by JIT dynamically in some cases */
+        .neo-surface {
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+        }
+        .neo-pressed {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+        
+        /* Custom scrollbar for textareas/lists */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #d6d8de;
+            border-radius: 9999px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body">
+<!-- TopAppBar -->
+<header class="w-full top-0 bg-background dark:bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] dark:shadow-[6px_6px_12px_rgba(0,0,0,0.4),-6px_-6px_12px_rgba(255,255,255,0.05)] z-50">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<button class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 p-2 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="church">church</span>
+</button>
+<h1 class="font-body font-semibold text-on-surface dark:text-on-surface text-lg">Sunday Service</h1>
+<button class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 p-2 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full flex flex-col gap-8">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="text-3xl font-headline font-semibold text-on-surface tracking-tight">Announcements Dashboard</h2>
+<p class="text-on-surface-variant font-medium mt-1">Manage communications and monitor congregation engagement.</p>
+</div>
+<div class="neo-surface bg-background rounded-full px-6 py-2 flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span>Live Status: Active</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Create Announcement -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<section class="neo-surface bg-background rounded-xl p-8 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b-0">
+<div class="w-10 h-10 neo-pressed rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">edit_square</span>
+</div>
+<h3 class="text-xl font-headline font-semibold text-on-surface">Create New Announcement</h3>
+</div>
+<form class="flex flex-col gap-5">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Title</label>
+<input class="neo-pressed bg-background rounded-xl w-full p-4 text-on-surface font-medium outline-none border-none placeholder:text-outline focus:ring-0" placeholder="e.g. Youth Retreat Registration" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Message</label>
+<textarea class="neo-pressed bg-background rounded-xl w-full p-4 text-on-surface font-medium outline-none border-none placeholder:text-outline focus:ring-0 resize-none" placeholder="Type your announcement here..." rows="4"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Audience Selection -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Target Audience</label>
+<div class="relative">
+<select class="neo-pressed bg-background rounded-xl w-full p-4 appearance-none text-on-surface font-medium outline-none border-none focus:ring-0 cursor-pointer">
+<option>Entire Church</option>
+<option>Youth Ministry</option>
+<option>Women's Fellowship</option>
+<option>Men's Group</option>
+<option>Children's Ministry</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-primary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Push Notification Toggle -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Delivery Options</label>
+<div class="neo-pressed bg-background rounded-xl p-4 flex items-center justify-between h-[56px]">
+<span class="font-medium text-on-surface">Push Notification</span>
+<!-- Neomorphic Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 neo-pressed bg-background rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-primary after:rounded-full after:h-5 after:w-5 after:transition-all neo-surface after:shadow-[2px_2px_4px_rgba(0,0,0,0.1),-2px_-2px_4px_rgba(255,255,255,0.4)]"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="neo-surface bg-background text-primary font-semibold py-4 px-8 rounded-xl hover:text-surface-tint active:neo-pressed transition-all duration-200 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                                Publish Announcement
+                            </button>
+</div>
+</form>
+</section>
+</div>
+<!-- Right Column: Stats & Schedule -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Engagement Stats -->
+<section class="neo-surface bg-background rounded-xl p-8 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 neo-pressed rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">monitoring</span>
+</div>
+<h3 class="text-xl font-headline font-semibold text-on-surface">Engagement Stats</h3>
+</div>
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">This Week</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="neo-pressed bg-background rounded-xl p-5 flex flex-col gap-1 items-center justify-center text-center">
+<span class="text-3xl font-bold text-primary">84%</span>
+<span class="text-sm font-medium text-on-surface-variant">Open Rate</span>
+</div>
+<div class="neo-pressed bg-background rounded-xl p-5 flex flex-col gap-1 items-center justify-center text-center">
+<span class="text-3xl font-bold text-primary">1.2k</span>
+<span class="text-sm font-medium text-on-surface-variant">Total Views</span>
+</div>
+</div>
+</section>
+<!-- Scheduled Announcements -->
+<section class="neo-surface bg-background rounded-xl p-8 flex flex-col gap-6 flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 neo-pressed rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">schedule</span>
+</div>
+<h3 class="text-xl font-headline font-semibold text-on-surface">Scheduled</h3>
+</div>
+<button class="text-primary hover:opacity-80 active:scale-95 transition-all p-2 neo-surface rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto pr-2" style="max-height: 250px;">
+<!-- Item 1 -->
+<div class="neo-pressed bg-background rounded-xl p-4 flex gap-4 items-center">
+<div class="w-12 h-12 neo-surface rounded-full flex items-center justify-center text-tertiary font-bold shrink-0">
+                                14
+                            </div>
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="text-on-surface font-semibold truncate">VBS Volunteer Meeting</h4>
+<p class="text-xs text-on-surface-variant truncate">Tomorrow, 9:00 AM • Entire Church</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="neo-pressed bg-background rounded-xl p-4 flex gap-4 items-center">
+<div class="w-12 h-12 neo-surface rounded-full flex items-center justify-center text-tertiary font-bold shrink-0">
+                                18
+                            </div>
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="text-on-surface font-semibold truncate">Youth Night Live</h4>
+<p class="text-xs text-on-surface-variant truncate">Friday, 7:00 PM • Youth Ministry</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Item 3 -->
+<div class="neo-pressed bg-background rounded-xl p-4 flex gap-4 items-center">
+<div class="w-12 h-12 neo-surface rounded-full flex items-center justify-center text-tertiary font-bold shrink-0">
+                                22
+                            </div>
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="text-on-surface font-semibold truncate">Building Fund Update</h4>
+<p class="text-xs text-on-surface-variant truncate">Next Tue, 10:00 AM • Entire Church</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Suppressed BottomNavBar as this is a focused admin/dashboard tool according to rules -->
+<script>
+        // Simple interactivity for the neomorphic buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', function() {
+                if(this.classList.contains('neo-surface')) {
+                    this.classList.remove('neo-surface');
+                    this.classList.add('neo-pressed');
+                }
+            });
+            btn.addEventListener('mouseup', function() {
+                if(this.classList.contains('neo-pressed') && !this.classList.contains('always-pressed')) {
+                    this.classList.remove('neo-pressed');
+                    this.classList.add('neo-surface');
+                }
+            });
+            btn.addEventListener('mouseleave', function() {
+                if(this.classList.contains('neo-pressed') && !this.classList.contains('always-pressed')) {
+                    this.classList.remove('neo-pressed');
+                    this.classList.add('neo-surface');
+                }
+            });
+        });
+    </script>
+</body></html>

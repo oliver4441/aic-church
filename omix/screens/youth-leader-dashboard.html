@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Youth Leader Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#585a68",
+                        "on-primary-container": "#e0e2ff",
+                        "on-tertiary-container": "#3b1f63",
+                        "primary-fixed-dim": "#a5b4fc",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#d0d2dc",
+                        "on-surface": "#2e3040",
+                        "tertiary-fixed-dim": "#c4b5fd",
+                        "on-secondary-fixed-variant": "#404252",
+                        "on-secondary-container": "#585a68",
+                        "on-tertiary-fixed-variant": "#5b21b6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#2e1065",
+                        "tertiary-container": "#a78bfa",
+                        "surface-tint": "#6366f1",
+                        "surface-container-highest": "#d6d8de",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#4338ca",
+                        "surface-container-low": "#e5e7ed",
+                        "secondary-fixed": "#d8dae6",
+                        "inverse-on-surface": "#e8eaf0",
+                        "surface-container-high": "#dcdee4",
+                        "primary-container": "#818cf8",
+                        "background": "#e8eaf0",
+                        "inverse-surface": "#2e3040",
+                        "inverse-primary": "#a5b4fc",
+                        "primary": "#6366f1",
+                        "error": "#dc2626",
+                        "secondary-fixed-dim": "#b8baca",
+                        "surface-container-lowest": "#f0f2f8",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dcdee4",
+                        "outline": "#8a8c9a",
+                        "surface-dim": "#d4d6dc",
+                        "tertiary": "#7c3aed",
+                        "secondary": "#6c6e7e",
+                        "on-error-container": "#991b1b",
+                        "tertiary-fixed": "#ede9fe",
+                        "surface-container": "#e2e4ea",
+                        "secondary-container": "#d8dae6",
+                        "on-background": "#2e3040",
+                        "surface-bright": "#edeef4",
+                        "surface": "#e8eaf0",
+                        "primary-fixed": "#e0e2ff",
+                        "error-container": "#fee2e2",
+                        "on-primary-fixed": "#1e1b4b",
+                        "on-secondary-fixed": "#1a1b26"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    "boxShadow": {
+                        'neo-raised': '6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6)',
+                        'neo-pressed': 'inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5)',
+                        'neo-raised-sm': '4px 4px 8px rgba(0,0,0,0.06), -4px -4px 8px rgba(255,255,255,0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Neomorphic Utilities */
+        .neo-surface {
+            background-color: theme('colors.background');
+        }
+        .neo-card {
+            background-color: theme('colors.background');
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+            border-radius: 1.5rem;
+        }
+        .neo-button {
+            background-color: theme('colors.background');
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+            transition: all 0.2s ease;
+        }
+        .neo-button:active {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+        .neo-input {
+            background-color: theme('colors.background');
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+            border: none;
+            outline: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24 md:pb-0 flex flex-col md:flex-row antialiased">
+<!-- Mobile Top App Bar -->
+<header class="md:hidden sticky top-0 z-40 bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] w-full flex items-center justify-between px-6 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">church</span>
+<h1 class="font-headline font-semibold text-lg text-primary">Sunday Service</h1>
+</div>
+<button class="w-10 h-10 rounded-full neo-button flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</header>
+<!-- Desktop Side Nav -->
+<nav class="hidden md:flex flex-col w-72 h-screen sticky top-0 bg-background shadow-[6px_0_12px_rgba(0,0,0,0.05)] z-40 py-8 px-6">
+<div class="flex items-center gap-3 mb-12 px-2">
+<span class="material-symbols-outlined text-primary text-3xl">church</span>
+<h1 class="font-headline font-bold text-2xl text-primary tracking-tight">Sunday Service</h1>
+</div>
+<div class="space-y-4 flex-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-primary shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] bg-background" href="#">
+<span class="material-symbols-outlined fill">event_note</span>
+<span class="font-label font-semibold">Program</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary transition-colors hover:shadow-[4px_4px_8px_rgba(0,0,0,0.05),-4px_-4px_8px_rgba(255,255,255,0.4)]" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label font-medium">Bible</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary transition-colors hover:shadow-[4px_4px_8px_rgba(0,0,0,0.05),-4px_-4px_8px_rgba(255,255,255,0.4)]" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-label font-medium">Hymns</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary transition-colors hover:shadow-[4px_4px_8px_rgba(0,0,0,0.05),-4px_-4px_8px_rgba(255,255,255,0.4)]" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label font-medium">Notes</span>
+</a>
+</div>
+<div class="mt-auto">
+<div class="flex items-center gap-4 px-4 py-3 rounded-xl neo-card">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined fill">person</span>
+</div>
+<div>
+<p class="font-semibold text-sm text-on-surface">Youth Leader</p>
+<p class="text-xs text-on-surface-variant">Profile Settings</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto p-6 md:p-10 space-y-10">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline font-bold text-3xl md:text-4xl text-on-surface tracking-tight">Youth Leader Dashboard</h2>
+<p class="text-on-surface-variant mt-2 font-medium">Welcome back, John. Here's what's happening with the youth ministry.</p>
+</div>
+<button class="neo-button rounded-xl px-6 py-3 flex items-center justify-center gap-2 text-primary font-semibold self-start md:self-auto group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">add_circle</span>
+                Create Event Request
+            </button>
+</div>
+<!-- Quick Stats Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stat 1 -->
+<div class="neo-card p-6 flex flex-col justify-between h-40 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start relative z-10">
+<p class="font-medium text-on-surface-variant">Youth Attendance</p>
+<div class="w-10 h-10 rounded-full neo-button flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-4xl text-on-surface">142</h3>
+<p class="text-xs text-tertiary font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12% this month
+                    </p>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="neo-card p-6 flex flex-col justify-between h-40 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start relative z-10">
+<p class="font-medium text-on-surface-variant">Active Members</p>
+<div class="w-10 h-10 rounded-full neo-button flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">how_to_reg</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-4xl text-on-surface">89</h3>
+<p class="text-xs text-on-surface-variant font-medium mt-1">Currently registered</p>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="neo-card p-6 flex flex-col justify-between h-40 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start relative z-10">
+<p class="font-medium text-on-surface-variant">Upcoming Events</p>
+<div class="w-10 h-10 rounded-full neo-button flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">event_upcoming</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-4xl text-on-surface">3</h3>
+<p class="text-xs text-on-surface-variant font-medium mt-1">Next: Friday Fellowship</p>
+</div>
+</div>
+</div>
+<!-- Secondary Actions & Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Actions & Reports (Span 1) -->
+<div class="space-y-8 flex flex-col">
+<!-- Action Card 1 -->
+<button class="neo-card p-6 flex flex-col items-center justify-center gap-4 text-center group hover:text-primary transition-colors text-on-surface">
+<div class="w-16 h-16 rounded-full bg-background shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex items-center justify-center group-hover:text-primary text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-3xl">fact_check</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Record Attendance</h4>
+<p class="text-sm text-on-surface-variant mt-1">Mark register for latest gathering</p>
+</div>
+</button>
+<!-- Action Card 2 -->
+<div class="neo-card p-6 flex-1 flex flex-col justify-between relative overflow-hidden">
+<!-- Subtle background graphic -->
+<div class="absolute -bottom-10 -right-10 opacity-10">
+<span class="material-symbols-outlined text-9xl">summarize</span>
+</div>
+<div class="relative z-10 mb-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tertiary">summarize</span>
+<h4 class="font-bold text-lg text-on-surface">Weekly Report</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Submit your youth ministry progress report for this week's activities.</p>
+</div>
+<button class="neo-button w-full py-3 rounded-xl font-semibold text-tertiary flex items-center justify-center gap-2 relative z-10">
+                        Submit Report
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Upcoming Events List (Span 2) -->
+<div class="lg:col-span-2 neo-card p-6 md:p-8 flex flex-col h-full">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline font-bold text-2xl text-on-surface">Upcoming Youth Events</h3>
+<button class="text-primary font-medium text-sm hover:underline p-2">View Full Calendar</button>
+</div>
+<div class="space-y-6 flex-1">
+<!-- Event Item 1 -->
+<div class="flex items-start gap-5 p-4 rounded-2xl hover:bg-background/50 hover:shadow-[inset_2px_2px_5px_rgba(0,0,0,0.02),inset_-2px_-2px_5px_rgba(255,255,255,0.2)] transition-all cursor-pointer group">
+<div class="w-14 h-14 shrink-0 rounded-xl neo-button flex flex-col items-center justify-center text-primary">
+<span class="text-xs font-bold uppercase tracking-wider">Oct</span>
+<span class="text-lg font-bold leading-none">12</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-on-surface truncate group-hover:text-primary transition-colors">Friday Youth Fellowship</h4>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 6:00 PM - 8:00 PM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Main Sanctuary</span>
+</div>
+</div>
+<div class="hidden sm:block">
+<span class="px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full">Approved</span>
+</div>
+</div>
+<!-- Event Item 2 -->
+<div class="flex items-start gap-5 p-4 rounded-2xl hover:bg-background/50 hover:shadow-[inset_2px_2px_5px_rgba(0,0,0,0.02),inset_-2px_-2px_5px_rgba(255,255,255,0.2)] transition-all cursor-pointer group">
+<div class="w-14 h-14 shrink-0 rounded-xl neo-button flex flex-col items-center justify-center text-tertiary">
+<span class="text-xs font-bold uppercase tracking-wider">Oct</span>
+<span class="text-lg font-bold leading-none">20</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-on-surface truncate group-hover:text-tertiary transition-colors">Worship Night Rehearsal</h4>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 4:30 PM - 6:30 PM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Youth Hall</span>
+</div>
+</div>
+<div class="hidden sm:block">
+<span class="px-3 py-1 text-xs font-medium bg-surface-container text-on-surface-variant rounded-full">Pending</span>
+</div>
+</div>
+<!-- Event Item 3 -->
+<div class="flex items-start gap-5 p-4 rounded-2xl hover:bg-background/50 hover:shadow-[inset_2px_2px_5px_rgba(0,0,0,0.02),inset_-2px_-2px_5px_rgba(255,255,255,0.2)] transition-all cursor-pointer group">
+<div class="w-14 h-14 shrink-0 rounded-xl neo-button flex flex-col items-center justify-center text-on-surface-variant">
+<span class="text-xs font-bold uppercase tracking-wider">Nov</span>
+<span class="text-lg font-bold leading-none">05</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-on-surface truncate">Community Outreach</h4>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 9:00 AM - 2:00 PM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Local Park</span>
+</div>
+</div>
+<div class="hidden sm:block">
+<span class="px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full">Approved</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-surface-container-high/50 flex justify-center">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-medium text-sm">
+                        Load More Events
+                        <span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Nav Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-background shadow-[0_-6px_12px_rgba(0,0,0,0.05),0_-6px_12px_rgba(255,255,255,0.4)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined fill">event_note</span>
+<span class="font-label text-xs font-medium mt-1">Program</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors px-4 py-2 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label text-xs font-medium mt-1">Bible</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors px-4 py-2 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-label text-xs font-medium mt-1">Hymns</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors px-4 py-2 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label text-xs font-medium mt-1">Notes</span>
+</a>
+</nav>
+</body></html>

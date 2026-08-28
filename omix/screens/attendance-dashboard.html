@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Attendance Office - AIC Church</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#dcdee4",
+                    "primary-fixed-dim": "#a5b4fc",
+                    "on-primary-fixed-variant": "#4338ca",
+                    "on-secondary-container": "#585a68",
+                    "on-secondary-fixed-variant": "#404252",
+                    "background": "#e8eaf0",
+                    "surface-container-low": "#e5e7ed",
+                    "on-primary": "#ffffff",
+                    "secondary": "#6c6e7e",
+                    "inverse-primary": "#a5b4fc",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#7c3aed",
+                    "surface-container-lowest": "#f0f2f8",
+                    "surface-bright": "#edeef4",
+                    "secondary-fixed-dim": "#b8baca",
+                    "tertiary-container": "#a78bfa",
+                    "outline-variant": "#d0d2dc",
+                    "surface-variant": "#dcdee4",
+                    "on-tertiary-container": "#3b1f63",
+                    "surface": "#e8eaf0",
+                    "inverse-on-surface": "#e8eaf0",
+                    "on-primary-fixed": "#1e1b4b",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#2e1065",
+                    "tertiary-fixed-dim": "#c4b5fd",
+                    "surface-container": "#e2e4ea",
+                    "surface-dim": "#d4d6dc",
+                    "surface-container-highest": "#d6d8de",
+                    "error": "#dc2626",
+                    "on-secondary-fixed": "#1a1b26",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5b21b6",
+                    "secondary-fixed": "#d8dae6",
+                    "on-primary-container": "#e0e2ff",
+                    "primary-fixed": "#e0e2ff",
+                    "inverse-surface": "#2e3040",
+                    "on-surface": "#2e3040",
+                    "surface-tint": "#6366f1",
+                    "tertiary-fixed": "#ede9fe",
+                    "on-background": "#2e3040",
+                    "primary": "#6366f1",
+                    "on-surface-variant": "#585a68",
+                    "outline": "#8a8c9a",
+                    "primary-container": "#818cf8",
+                    "secondary-container": "#d8dae6",
+                    "on-error-container": "#991b1b",
+                    "error-container": "#fee2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "display": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Neomorphic Utilities */
+        .neo-surface {
+            background-color: theme('colors.background');
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+            border-radius: theme('borderRadius.xl');
+        }
+
+        .neo-inset {
+            background-color: theme('colors.background');
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+            border-radius: theme('borderRadius.DEFAULT');
+        }
+        
+        .neo-inset-pill {
+            background-color: theme('colors.background');
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+            border-radius: theme('borderRadius.full');
+        }
+
+        .neo-button {
+            background-color: theme('colors.background');
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6);
+            border-radius: theme('borderRadius.lg');
+            transition: all 0.2s ease;
+        }
+
+        .neo-button:active {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+
+        .neo-button-primary {
+            color: theme('colors.primary');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="w-full top-0 bg-background dark:bg-background shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] dark:shadow-[6px_6px_12px_rgba(0,0,0,0.4),-6px_-6px_12px_rgba(255,255,255,0.05)] sticky z-40">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="church" style="font-variation-settings: 'FILL' 1;">church</span>
+<h1 class="font-body font-bold text-xl text-primary dark:text-primary-fixed tracking-tight">Attendance Office</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] transition-all duration-200 p-2 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+<!-- Quick Actions -->
+<section>
+<h2 class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider mb-4 px-2">Quick Actions</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<button class="neo-button neo-button-primary flex items-center justify-center gap-3 p-6 group">
+<div class="p-3 neo-inset rounded-full group-active:shadow-none transition-shadow">
+<span class="material-symbols-outlined" data-icon="person_add" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+<span class="font-semibold">Add New Member</span>
+</button>
+<button class="neo-button text-on-surface flex items-center justify-center gap-3 p-6 group">
+<div class="p-3 neo-inset rounded-full group-active:shadow-none transition-shadow">
+<span class="material-symbols-outlined" data-icon="how_to_reg" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+</div>
+<span class="font-semibold">Manual Check-in</span>
+</button>
+<button class="neo-button text-on-surface flex items-center justify-center gap-3 p-6 group">
+<div class="p-3 neo-inset rounded-full group-active:shadow-none transition-shadow text-tertiary">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+</div>
+<span class="font-semibold">QR Scanner</span>
+</button>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Overview & Activity -->
+<div class="lg:col-span-1 space-y-8">
+<!-- Attendance Overview -->
+<section class="neo-surface p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-semibold text-lg text-on-surface">Today's Services</h2>
+<span class="material-symbols-outlined text-primary" data-icon="today">today</span>
+</div>
+<div class="space-y-4">
+<div class="neo-inset p-4 rounded-xl flex justify-between items-center">
+<div>
+<p class="text-sm font-medium text-on-surface-variant">8:00 AM Service</p>
+<p class="text-2xl font-bold text-primary mt-1">450</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live
+                                </span>
+</div>
+</div>
+<div class="neo-inset p-4 rounded-xl flex justify-between items-center opacity-70">
+<div>
+<p class="text-sm font-medium text-on-surface-variant">10:30 AM Service</p>
+<p class="text-2xl font-bold text-on-surface mt-1">--</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-medium text-on-surface-variant">Upcoming</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="neo-surface p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-semibold text-lg text-on-surface">Recent Check-ins</h2>
+<button class="text-primary text-sm font-medium hover:opacity-80">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Activity Item -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-on-surface truncate">Sarah Johnson</p>
+<p class="text-xs text-on-surface-variant truncate">Checked in • 8:00 AM Service</p>
+</div>
+<span class="text-xs text-on-surface-variant">Just now</span>
+</div>
+<!-- Activity Item -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-on-surface truncate">Michael Chen</p>
+<p class="text-xs text-on-surface-variant truncate">Checked in • 8:00 AM Service</p>
+</div>
+<span class="text-xs text-on-surface-variant">2m ago</span>
+</div>
+<!-- Activity Item -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-on-surface truncate">David Ochieng (Family)</p>
+<p class="text-xs text-on-surface-variant truncate">Checked in 4 members</p>
+</div>
+<span class="text-xs text-on-surface-variant">5m ago</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Member Management -->
+<div class="lg:col-span-2">
+<section class="neo-surface p-6 h-full flex flex-col">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+<h2 class="font-semibold text-lg text-on-surface">Member Directory</h2>
+<!-- Search Input -->
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background border-none focus:ring-0 text-sm placeholder-on-surface-variant text-on-surface neo-inset-pill" placeholder="Search members..." type="text"/>
+</div>
+</div>
+<!-- Member List -->
+<div class="flex-1 overflow-y-auto space-y-3 pr-2" style="max-height: 500px;">
+<!-- Member Row -->
+<div class="neo-button p-4 flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a smiling woman in her 30s, professionally lit, soft neomorphic style background, light mode colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBENHg_ohiFI_CnMTJij8vdGLOk5wxBDC-_IuqJnVcGUjzOPUqXNSsnBMZfsAJ5vj9YXqm19pksPwQkOK4fdIOaFCnyHDVNdDGN5iukxKeS_h1oc77-n68KDWgKVwvdg1BwVtWLtJgiz2mFRrxT3knXfHF6qQB_YUYR-VCNnHl13Ck0yhpp1c7QH5-Iz9Kd0y1mGSRaptnDM8qkc9CVD-bleUqDsHsiGC6i89KbIDLxG0NtNi93byMxuQ"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-background rounded-full"></span>
+</div>
+<div>
+<p class="font-medium text-on-surface">Esther Wanjiku</p>
+<p class="text-xs text-on-surface-variant">ID: AIC-2023-045</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 neo-inset rounded-full text-primary hover:text-primary-fixed-dim transition-colors" title="Check In">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+<button class="p-2 neo-inset rounded-full text-on-surface-variant hover:text-on-surface transition-colors" title="More Options">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Member Row -->
+<div class="neo-button p-4 flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-medium text-on-surface">John Kamau</p>
+<p class="text-xs text-on-surface-variant">ID: AIC-2022-112</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 neo-inset rounded-full text-primary hover:text-primary-fixed-dim transition-colors" title="Check In">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+<button class="p-2 neo-inset rounded-full text-on-surface-variant hover:text-on-surface transition-colors" title="More Options">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Member Row -->
+<div class="neo-button p-4 flex items-center justify-between group opacity-60">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover grayscale" data-alt="A portrait of a young man, professional lighting, neutral soft grey background, neomorphic bright setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5VoE7qJqyJ36oenCvdUNxF5DvXX2sFCyjAX42uTg-5LI5WJROS1bmtsebMEsztWP0akKqxtZ5VK6PufwWt6wES33vwUUNSsmLR9UZGpLv7LXaLJqspeRpban4miGmVsAMw8jEiPsZocVQjR3TlUch0robMcGHIzZa1EdlOc0wTTrS0iJb31KYYBKVrjHLazsUuDPS89cJNcLExyTMFEUPMgtKdOzb9dyJZ1gYhRewgq3gCfUQxw_fpw"/>
+<div>
+<p class="font-medium text-on-surface">Samuel Omondi</p>
+<p class="text-xs text-error">Status: Inactive</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 neo-inset rounded-full text-on-surface-variant hover:text-on-surface transition-colors" title="More Options">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-xl bg-background dark:bg-background shadow-[0_-6px_12px_rgba(0,0,0,0.05),0_-6px_12px_rgba(255,255,255,0.4)] z-50 flex justify-around items-center px-4 py-3 pb-safe">
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] rounded-xl px-4 py-2 active:scale-95 transition-transform duration-150 group">
+<span class="material-symbols-outlined mb-1" data-icon="event_note" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label text-xs font-medium">Program</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 transition-transform duration-150 group">
+<span class="material-symbols-outlined mb-1" data-icon="menu_book">menu_book</span>
+<span class="font-label text-xs font-medium">Bible</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 transition-transform duration-150 group">
+<span class="material-symbols-outlined mb-1" data-icon="library_music">library_music</span>
+<span class="font-label text-xs font-medium">Hymns</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-2 hover:text-primary transition-colors active:scale-95 transition-transform duration-150 group">
+<span class="material-symbols-outlined mb-1" data-icon="edit_note">edit_note</span>
+<span class="font-label text-xs font-medium">Notes</span>
+</button>
+</nav>
+</body></html>
