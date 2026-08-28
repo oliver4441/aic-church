@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { NeoCard } from "@/components/ui/NeoCard";
+
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 const MODULES = [

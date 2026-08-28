@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
-const QR_PAYLOAD = "AIC-ATTENDANCE-OCT20-2024-9AM-547XYZ";
+
 const RECENT_SCANS = [
   { time: "8:02 AM", name: "Sarah K.", method: "QR" },
   { time: "8:03 AM", name: "Joseph O.", method: "QR" },
@@ -14,7 +14,7 @@ const RECENT_SCANS = [
 ];
 
 export default function QRAttendance() {
-  const [scans, setScans] = useState(RECENT_SCANS);
+  const [scans = useState(RECENT_SCANS);
 
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">

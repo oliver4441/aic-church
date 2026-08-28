@@ -11,7 +11,7 @@ const INITIAL = [
 ];
 
 export default function Announcements() {
-  const [announcements, setAnnouncements] = useState(INITIAL);
+  const [announcements = useState(INITIAL);
 
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">

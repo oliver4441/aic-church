@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
-const SCRIPTURE_BOOKS = ["Genesis", "Exodus", "Psalms", "Proverbs", "Isaiah", "Matthew", "John", "Romans", "Philippians", "Revelation"];
+
 
 export default function SermonEntry() {
   const [title, setTitle] = useState("Walking in Faith");
