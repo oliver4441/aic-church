@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "pages:build": "next build --no-lint && npx @cloudflare/next-on-pages",
+    "pages:build": "next build --no-lint && node node_modules/@cloudflare/next-on-pages/bin/index.js",
     "build": "next build --no-lint",
     "preview": "wrangler pages dev .vercel/output/static",
     "deploy": "@cloudflare/next-on-pages",
@@ -12,7 +12,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "next": "15.5.24",
+    "next": "15.5.2",
     "react": "^19",
     "react-dom": "^19"
   },
