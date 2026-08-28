@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "pages:build": "next build --no-lint && @cloudflare/next-on-pages",
+    "pages:build": "next build --no-lint && npx @cloudflare/next-on-pages",
     "build": "next build --no-lint",
     "preview": "wrangler pages dev .vercel/output/static",
     "deploy": "@cloudflare/next-on-pages",
