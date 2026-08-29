@@ -7,6 +7,7 @@ import { BottomNav } from "./BottomNav";
 import { getRole } from "@/lib/auth";
 import type { Role } from "@/lib/auth";
 import { seedDatabase } from "@/lib/db";
+import { ToastProvider } from "@/components/ui/Toast";
 
 const HIDE_NAV_ROUTES = ["/login"];
 
@@ -39,9 +40,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <PageContainer>
-      {children}
-      {!hideNav && <BottomNav role={role ?? undefined} />}
-    </PageContainer>
+    <ToastProvider>
+      <PageContainer>
+        {children}
+        {!hideNav && <BottomNav role={role ?? undefined} />}
+      </PageContainer>
+    </ToastProvider>
   );
 }

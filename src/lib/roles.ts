@@ -22,8 +22,8 @@ export const ROLE_HOME: Record<Role, string> = {
 
 // Role -> allowed routes (prefix match). ADMIN = all.
 export const ROLE_ROUTES: Record<Role, string[]> = {
-  MEMBER: ["/", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/youth", "/home", "/notifications", "/offerings"],
-  YOUTH: ["/", "/youth", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/home", "/notifications"],
+  MEMBER: ["/", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/youth", "/home", "/notifications", "/offerings", "/church-info", "/prayer"],
+  YOUTH: ["/", "/youth", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/home", "/notifications", "/church-info", "/prayer"],
   YOUTH_LEADER: [
     "/",
     "/youth",
@@ -96,8 +96,11 @@ export const ROLE_ROUTES: Record<Role, string[]> = {
     "/offerings",
     "/home",
     "/notifications",
+    "/church-info",
+    "/prayer",
   ],
   ADMIN: ["*"],
+
 };
 
 // Bottom nav items per role — max 5, mobile-first, Material Symbols
