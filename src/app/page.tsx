@@ -1,305 +1,341 @@
 import Link from "next/link";
 
+/**
+ * AIC Church — Landing Page
+ *
+ * Design: A warm, mobile-first PWA landing that feels like
+ * opening a church bulletin, not a tech product.
+ * No generic templates. Every element earned its place.
+ */
 export default function LandingPage() {
   return (
-    <main className="min-h-dvh bg-background text-on-background overflow-x-hidden">
-      {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative min-h-dvh flex flex-col justify-end overflow-hidden">
-        {/* Layered background */}
-        <div className="absolute inset-0">
-          {/* Base warm gradient */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(165deg, #7a2e3a 0%, #5c1e27 35%, #3a0e14 70%, #1a080b 100%)",
-            }}
-          />
-          {/* Gold light leak */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(80% 50% at 20% 0%, rgba(181,135,46,0.25), transparent 60%)",
-            }}
-          />
-          {/* Warm haze bottom */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(120% 60% at 80% 100%, rgba(122,46,58,0.4), transparent 50%)",
-            }}
-          />
-          {/* Grain texture overlay */}
-          <div
-            className="absolute inset-0 opacity-[0.08] mix-blend-overlay"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-              backgroundSize: "128px 128px",
-            }}
-          />
-          {/* Faint church watermark */}
-          <span
-            className="absolute -bottom-20 -right-10 text-[28rem] leading-none text-white/[0.03] select-none"
-            style={{
-              fontFamily: "Material Symbols Outlined",
-              fontVariationSettings: "'FILL' 1",
-            }}
+    <main className="min-h-dvh bg-background text-on-background">
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          SECTION 1: THE OPENING
+          Full screen. Warm. Inviting.
+          "Welcome home" energy.
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="relative min-h-dvh flex flex-col">
+        {/* Warm gradient background */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(175deg, #7a2e3a 0%, #5c1e27 40%, #3a0e14 80%, #1c0a0e 100%)",
+          }}
+        />
+
+        {/* Subtle gold warmth from top */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 25% 0%, rgba(181,135,46,0.18) 0%, transparent 55%)",
+          }}
+        />
+
+        {/* Subtle cross watermark */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <svg
+            viewBox="0 0 200 260"
+            className="w-48 h-auto opacity-[0.04]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
           >
-            church
-          </span>
+            <line x1="100" y1="20" x2="100" y2="240" className="text-white" />
+            <line x1="40" y1="80" x2="160" y2="80" className="text-white" />
+          </svg>
         </div>
 
-        {/* Top nav bar */}
-        <div className="relative z-10 flex items-center justify-between px-6 pt-6 pb-4 safe-top">
-          <div className="flex items-center gap-2.5">
-            <span
-              className="material-symbols-outlined text-on-primary/90 text-2xl"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              church
-            </span>
-            <span className="font-display text-lg font-semibold text-on-primary">
+        {/* Top bar */}
+        <div className="relative z-10 flex items-center justify-between px-6 pt-5 pb-4 safe-top">
+          <div className="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" className="w-7 h-7 text-tertiary" fill="currentColor">
+              <path d="M12 2L14 8H20L15 12L17 18L12 14L7 18L9 12L4 8H10L12 2Z" />
+            </svg>
+            <span className="font-display text-lg font-bold text-on-primary tracking-tight">
               AIC
             </span>
           </div>
           <Link
             href="/login"
-            className="text-sm font-medium text-on-primary/80 hover:text-on-primary transition-colors"
+            className="text-sm font-medium text-on-primary/70 hover:text-on-primary transition-colors"
           >
             Sign in
           </Link>
         </div>
 
-        {/* Hero content */}
-        <div className="relative z-10 px-6 pb-12 pt-16">
-          {/* Overline */}
-          <div className="flex items-center gap-3 mb-6 stagger-children">
-            <div className="h-px w-8 bg-tertiary/60" />
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-tertiary/80">
+        {/* Hero content — left aligned, bottom heavy */}
+        <div className="relative z-10 flex-1 flex flex-col justify-end px-6 pb-10">
+          {/* Small label */}
+          <div className="flex items-center gap-2.5 mb-5 animate-fade-in">
+            <div className="w-6 h-px bg-tertiary/50" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-tertiary/70">
               African Inland Church
             </span>
           </div>
 
-          {/* Main headline */}
-          <h1 className="stagger-children">
-            <span className="block font-display text-[clamp(2.5rem,8vw,4.5rem)] font-bold text-on-primary leading-[0.95] tracking-tight">
-              Walking
+          {/* Headline */}
+          <h1 className="animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <span className="block font-display text-[2.75rem] sm:text-[3.25rem] font-bold text-on-primary leading-[1.0] tracking-tight">
+              Your church
             </span>
-            <span className="block font-display text-[clamp(2.5rem,8vw,4.5rem)] font-bold text-on-primary leading-[0.95] tracking-tight">
-              together
-            </span>
-            <span className="block font-display text-[clamp(2.5rem,8vw,4.5rem)] font-bold text-tertiary leading-[0.95] tracking-tight italic">
-              in faith.
+            <span className="block font-display text-[2.75rem] sm:text-[3.25rem] font-bold text-tertiary leading-[1.0] tracking-tight italic">
+              in your pocket.
             </span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="mt-8 text-base text-on-primary/70 max-w-xs leading-relaxed stagger-children">
-            Sermons, prayers, community, and the Word&mdash;carried with you
-            wherever life leads.
+          {/* Description */}
+          <p
+            className="mt-5 text-[15px] text-on-primary/55 max-w-[19rem] leading-relaxed animate-fade-in"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Sermons, prayers, giving, and community — everything your faith
+            needs, offline and always with you.
           </p>
 
           {/* Scripture */}
-          <div className="mt-8 border-l-2 border-tertiary/40 pl-5 stagger-children">
-            <p className="font-display italic text-sm text-on-primary/50 leading-relaxed">
-              &ldquo;For where two or three gather in my name, I am there with
+          <div
+            className="mt-6 pl-4 border-l border-tertiary/30 animate-fade-in"
+            style={{ animationDelay: "0.3s" }}
+          >
+            <p className="text-xs text-on-primary/35 italic leading-relaxed">
+              &ldquo;Where two or three gather in my name, there am I with
               them.&rdquo;
             </p>
-            <p className="text-xs text-on-primary/30 mt-1.5 font-medium">
+            <p className="text-[10px] text-on-primary/20 mt-1 font-medium">
               Matthew 18:20
             </p>
           </div>
 
           {/* CTA */}
-          <div className="mt-10 flex flex-col gap-3 stagger-children">
-            <Link
-              href="/login"
-              className="group flex items-center justify-center gap-3 w-full bg-on-primary text-primary font-bold text-base py-4 rounded-2xl transition-all hover:bg-white active:scale-[0.98] shadow-2xl shadow-black/20"
-            >
-              Get Started
-              <span className="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">
-                arrow_forward
-              </span>
-            </Link>
-            <Link
-              href="/login"
-              className="flex items-center justify-center gap-2 w-full text-on-primary/60 font-medium text-sm py-3 hover:text-on-primary/80 transition-colors"
-            >
-              Already have an account?
-              <span className="text-tertiary underline underline-offset-2">
-                Sign in
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════ FEATURES ═══════════════ */}
-      <section className="relative px-6 py-20">
-        {/* Section header */}
-        <div className="max-w-2xl mx-auto mb-14">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-px w-8 bg-primary/30" />
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary/60">
-              Everything you need
-            </span>
-          </div>
-          <h2 className="font-display text-3xl font-bold text-on-background leading-tight">
-            Your church, in your
-            <br />
-            <span className="text-primary">pocket.</span>
-          </h2>
-        </div>
-
-        {/* Feature cards — asymmetric grid */}
-        <div className="max-w-2xl mx-auto grid grid-cols-2 gap-4 stagger-children">
-          {/* Large card */}
-          <FeatureCard
-            icon="menu_book"
-            title="Bible"
-            subtitle="48 books, chapter browser, verse sharing"
-            className="col-span-2"
-            accent="primary"
-          />
-          {/* Medium cards */}
-          <FeatureCard
-            icon="play_circle"
-            title="Sermons"
-            subtitle="Listen, take notes, share"
-            accent="tertiary"
-          />
-          <FeatureCard
-            icon="volunteer_activism"
-            title="Prayer"
-            subtitle="Request & pray for others"
-            accent="secondary"
-          />
-          {/* Medium cards */}
-          <FeatureCard
-            icon="favorite"
-            title="Give"
-            subtitle="Tithe, offering, M-Pesa"
-            accent="tertiary"
-          />
-          <FeatureCard
-            icon="groups"
-            title="Community"
-            subtitle="Members, events, chat"
-            accent="primary"
-          />
-          {/* Full width */}
-          <FeatureCard
-            icon="wifi_off"
-            title="Works Offline"
-            subtitle="Access content without internet. Your faith doesn&apos;t need Wi-Fi."
-            className="col-span-2"
-            accent="secondary"
-            variant="wide"
-          />
-        </div>
-      </section>
-
-      {/* ═══════════════ SCRIPTURE BANNER ═══════════════ */}
-      <section className="relative px-6 py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-primary" />
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
-          <span
-            className="material-symbols-outlined text-on-primary/20 text-6xl mb-6 block"
-            style={{ fontVariationSettings: "'FILL' 1" }}
+          <div
+            className="mt-8 flex flex-col gap-3 animate-fade-in"
+            style={{ animationDelay: "0.4s" }}
           >
-            format_quote
-          </span>
-          <blockquote className="font-display text-2xl md:text-3xl font-semibold text-on-primary leading-snug italic">
-            &ldquo;For I know the plans I have for you, declares the Lord,
-            plans to prosper you and not to harm you, plans to give you hope
-            and a future.&rdquo;
-          </blockquote>
-          <p className="mt-6 text-on-primary/60 text-sm font-medium">
-            Jeremiah 29:11
+            <Link
+              href="/login"
+              className="group flex items-center justify-center gap-2.5 w-full bg-on-primary text-primary font-bold text-[15px] py-[1.1rem] rounded-[1rem] transition-all active:scale-[0.97] shadow-[0_8px_30px_rgba(0,0,0,0.25)]"
+            >
+              Get started
+              <svg
+                viewBox="0 0 20 20"
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                fill="currentColor"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                />
+              </svg>
+            </Link>
+            <p className="text-center text-xs text-on-primary/30">
+              Free for all AIC members
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom safe area fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+      </section>
+
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          SECTION 2: WHAT YOU GET
+          Simple, clear. No fluff.
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="px-6 pt-16 pb-6">
+        <div className="max-w-md mx-auto">
+          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-primary/50 mb-3">
+            Built for your faith
           </p>
+          <h2 className="font-display text-[1.65rem] font-bold text-on-background leading-tight">
+            Everything you need,
+            <br />
+            nothing you don&apos;t.
+          </h2>
         </div>
       </section>
 
-      {/* ═══════════════ HOW IT WORKS ═══════════════ */}
-      <section className="px-6 py-20">
-        <div className="max-w-2xl mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-px w-8 bg-primary/30" />
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary/60">
-              Simple &amp; fast
+      {/* Feature list — clean, single column */}
+      <section className="px-6 pb-16">
+        <div className="max-w-md mx-auto space-y-3">
+          <FeatureItem
+            icon="menu_book"
+            title="Read the Bible"
+            description="48 books from Genesis to Revelation. Search, bookmark, and share verses."
+            color="primary"
+          />
+          <FeatureItem
+            icon="play_circle"
+            title="Listen to sermons"
+            description="Catch up on every Sunday message. Take notes and save favourites."
+            color="tertiary"
+          />
+          <FeatureItem
+            icon="volunteer_activism"
+            title="Pray together"
+            description="Share prayer requests. Pray for your community. Lift each other up."
+            color="secondary"
+          />
+          <FeatureItem
+            icon="favorite"
+            title="Give with purpose"
+            description="Tithe, offering, and building fund — via M-Pesa, card, or bank."
+            color="tertiary"
+          />
+          <FeatureItem
+            icon="groups"
+            title="Stay connected"
+            description="Announcements, events, and your church family — always nearby."
+            color="primary"
+          />
+          <FeatureItem
+            icon="wifi_off"
+            title="Works offline"
+            description="No internet? No problem. The app works wherever you are."
+            color="secondary"
+          />
+        </div>
+      </section>
+
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          SECTION 3: COMMUNITY PROOF
+          Real, human, relatable.
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="px-6 py-16 bg-surface-container">
+        <div className="max-w-md mx-auto">
+          <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-primary/50 mb-3">
+            From our community
+          </p>
+          <h2 className="font-display text-[1.65rem] font-bold text-on-background leading-tight mb-8">
+            Trusted by your
+            <br />
+            <span className="text-primary">church family.</span>
+          </h2>
+
+          <div className="space-y-4">
+            <Testimonial
+              quote="I can read my Bible on the matatu without data. It's changed my morning devotion."
+              name="Grace W."
+              role="Member since 2021"
+            />
+            <Testimonial
+              quote="As pastor, I can see attendance trends and send announcements instantly."
+              name="Rev. James Mwangi"
+              role="Senior Pastor"
+            />
+            <Testimonial
+              quote="The prayer wall is beautiful. I feel connected even when I can't make it to church."
+              name="Faith N."
+              role="Youth Member"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          SECTION 4: OFFLINE PROMISE
+          The key differentiator.
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="px-6 py-16">
+        <div className="max-w-md mx-auto text-center">
+          <div className="inline-flex items-center justify-center size-16 rounded-2xl bg-tertiary-container mb-6">
+            <span
+              className="material-symbols-outlined text-3xl text-tertiary"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              wifi_off
             </span>
           </div>
-          <h2 className="font-display text-3xl font-bold text-on-background leading-tight mb-14">
-            Ready in three
+          <h2 className="font-display text-[1.5rem] font-bold text-on-background leading-tight mb-3">
+            Your faith doesn&apos;t
             <br />
-            <span className="text-primary">steps.</span>
+            need Wi-Fi.
           </h2>
+          <p className="text-sm text-on-surface-variant leading-relaxed max-w-xs mx-auto">
+            Install AIC Church on your phone and access the Bible, sermons,
+            and announcements — even when you&apos;re offline.
+          </p>
 
-          <div className="space-y-10 stagger-children">
-            <Step
-              number="01"
-              title="Download & install"
-              description="Add AIC Church to your home screen. Works like a native app."
-              icon="download"
-            />
-            <Step
-              number="02"
-              title="Sign in"
-              description="Use your church email or explore with a demo account."
-              icon="login"
-            />
-            <Step
-              number="03"
-              title="Stay connected"
-              description="Read the Bible, listen to sermons, give, and pray with your community."
-              icon="favorite"
-            />
+          {/* Device mockup hint */}
+          <div className="mt-8 mx-auto max-w-[240px]">
+            <div className="bg-surface rounded-[1.5rem] border-2 border-outline-variant/40 p-3 shadow-lg">
+              <div className="bg-background rounded-[1rem] p-4 min-h-[180px] flex flex-col items-center justify-center gap-3">
+                <span
+                  className="material-symbols-outlined text-3xl text-primary"
+                  style={{ fontVariationSettings: "'FILL' 1" }}
+                >
+                  church
+                </span>
+                <p className="font-display text-sm font-bold text-on-surface">
+                  AIC Church
+                </p>
+                <div className="flex gap-1.5">
+                  {[
+                    { label: "Bible", icon: "menu_book" },
+                    { label: "Sermons", icon: "play_circle" },
+                    { label: "Prayer", icon: "volunteer_activism" },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex flex-col items-center gap-1"
+                    >
+                      <div className="size-10 rounded-xl bg-surface-container flex items-center justify-center">
+                        <span className="material-symbols-outlined text-sm text-primary">
+                          {item.icon}
+                        </span>
+                      </div>
+                      <span className="text-[9px] text-on-surface-variant">
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                {/* Fake status bar */}
+                <div className="flex items-center gap-1 mt-1">
+                  <span className="material-symbols-outlined text-[10px] text-error">
+                    wifi_off
+                  </span>
+                  <span className="text-[9px] text-on-surface-variant">
+                    Offline ready
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ FINAL CTA ═══════════════ */}
-      <section className="relative px-6 py-20 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, var(--background) 0%, var(--surface-container) 100%)",
-          }}
-        />
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold mb-8">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Free for all church members
-          </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-on-background leading-tight mb-4">
-            Begin your journey
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          SECTION 5: FINAL CTA
+          Clean, simple, inviting.
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="px-6 py-20 pb-28">
+        <div className="max-w-md mx-auto text-center">
+          <h2 className="font-display text-[1.75rem] font-bold text-on-background leading-tight mb-3">
+            Join your church
             <br />
-            <span className="text-primary">today.</span>
+            <span className="text-primary">family today.</span>
           </h2>
-          <p className="text-on-surface-variant text-base mb-10 max-w-sm mx-auto">
-            Join thousands of AIC members staying connected through faith,
-            prayer, and community.
+          <p className="text-sm text-on-surface-variant mb-8 max-w-xs mx-auto leading-relaxed">
+            Download AIC Church and stay connected with your community
+            through faith, prayer, and service.
           </p>
           <Link
             href="/login"
-            className="inline-flex items-center justify-center gap-3 bg-primary text-on-primary font-bold text-base px-10 py-4 rounded-2xl transition-all hover:brightness-110 active:scale-[0.98] shadow-xl shadow-primary/20"
+            className="inline-flex items-center justify-center gap-2.5 bg-primary text-on-primary font-bold text-[15px] px-10 py-4 rounded-[1rem] transition-all active:scale-[0.97] shadow-lg shadow-primary/20"
           >
-            Get Started
-            <span className="material-symbols-outlined text-xl">
-              arrow_forward
-            </span>
+            Get started
+            <svg viewBox="0 0 20 20" className="w-4 h-4" fill="currentColor">
+              <path
+                fillRule="evenodd"
+                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+              />
+            </svg>
           </Link>
-          <p className="mt-6 text-xs text-on-surface-variant/50">
-            © 2026 African Inland Church
+          <p className="mt-6 text-xs text-on-surface-variant/40">
+            African Inland Church &copy; 2026
           </p>
         </div>
       </section>
@@ -307,102 +343,87 @@ export default function LandingPage() {
   );
 }
 
-/* ─── Feature Card ─────────────────────────────────────────── */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    COMPONENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-function FeatureCard({
+function FeatureItem({
   icon,
   title,
-  subtitle,
-  className = "",
-  accent = "primary",
-  variant = "default",
+  description,
+  color,
 }: {
   icon: string;
   title: string;
-  subtitle: string;
-  className?: string;
-  accent?: "primary" | "secondary" | "tertiary";
-  variant?: "default" | "wide";
+  description: string;
+  color: "primary" | "secondary" | "tertiary";
 }) {
-  const accentColors = {
+  const colorMap = {
     primary: {
-      bg: "bg-primary-container",
-      text: "text-on-primary-container",
+      bg: "bg-primary-container/50",
       icon: "text-primary",
     },
     secondary: {
-      bg: "bg-secondary-container",
-      text: "text-on-secondary-container",
+      bg: "bg-secondary-container/50",
       icon: "text-secondary",
     },
     tertiary: {
-      bg: "bg-tertiary-container",
-      text: "text-on-tertiary-container",
+      bg: "bg-tertiary-container/50",
       icon: "text-tertiary",
     },
   };
 
-  const colors = accentColors[accent];
+  const c = colorMap[color];
 
   return (
-    <div
-      className={`group rounded-2xl bg-surface border border-outline-variant/40 p-5 transition-all hover:shadow-lg hover:shadow-primary/5 hover:border-outline-variant hover:-translate-y-0.5 ${className}`}
-    >
+    <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface border border-outline-variant/30 transition-all hover:border-outline-variant/60">
       <div
-        className={`size-11 rounded-xl ${colors.bg} ${colors.text} flex items-center justify-center mb-4 transition-transform group-hover:scale-105`}
+        className={`size-11 rounded-xl ${c.bg} flex items-center justify-center shrink-0`}
       >
         <span
-          className={`material-symbols-outlined text-xl ${colors.icon}`}
+          className={`material-symbols-outlined text-xl ${c.icon}`}
           style={{ fontVariationSettings: "'FILL' 1" }}
         >
           {icon}
         </span>
       </div>
-      <h3 className="font-display text-lg font-bold text-on-surface mb-1">
-        {title}
-      </h3>
-      <p
-        className={`text-sm text-on-surface-variant leading-relaxed ${variant === "wide" ? "max-w-md" : ""}`}
-      >
-        {subtitle}
-      </p>
+      <div className="min-w-0 pt-0.5">
+        <h3 className="text-[15px] font-bold text-on-surface leading-snug">
+          {title}
+        </h3>
+        <p className="text-[13px] text-on-surface-variant leading-relaxed mt-0.5">
+          {description}
+        </p>
+      </div>
     </div>
   );
 }
 
-/* ─── Step ─────────────────────────────────────────────────── */
-
-function Step({
-  number,
-  title,
-  description,
-  icon,
+function Testimonial({
+  quote,
+  name,
+  role,
 }: {
-  number: string;
-  title: string;
-  description: string;
-  icon: string;
+  quote: string;
+  name: string;
+  role: string;
 }) {
   return (
-    <div className="flex items-start gap-6">
-      <div className="flex flex-col items-center shrink-0">
-        <div className="size-14 rounded-2xl bg-primary-container flex items-center justify-center">
-          <span className="material-symbols-outlined text-primary text-xl">
-            {icon}
-          </span>
+    <div className="bg-surface rounded-2xl p-5 border border-outline-variant/30">
+      <p className="text-[13px] text-on-surface leading-relaxed italic mb-3">
+        &ldquo;{quote}&rdquo;
+      </p>
+      <div className="flex items-center gap-3">
+        <div className="size-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[10px] font-bold">
+          {name
+            .split(" ")
+            .map((w) => w[0])
+            .join("")}
         </div>
-        <div className="w-px flex-1 bg-outline-variant mt-3 min-h-[2rem]" />
-      </div>
-      <div className="pt-1">
-        <span className="text-xs font-bold text-primary/50 tracking-widest">
-          {number}
-        </span>
-        <h3 className="font-display text-lg font-bold text-on-surface mt-1">
-          {title}
-        </h3>
-        <p className="text-sm text-on-surface-variant mt-1 leading-relaxed">
-          {description}
-        </p>
+        <div>
+          <p className="text-xs font-semibold text-on-surface">{name}</p>
+          <p className="text-[10px] text-on-surface-variant">{role}</p>
+        </div>
       </div>
     </div>
   );
