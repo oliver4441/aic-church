@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { StatTile } from "@/components/ui/StatTile";
@@ -21,7 +22,7 @@ export default function YouthHome() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Youth" icon="groups" iconFilled />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Welcome, Youth</h2>
           <p className="text-sm text-on-surface-variant">Stay connected with your community</p>
@@ -29,7 +30,7 @@ export default function YouthHome() {
 
         <section>
           <SectionTitle title="Quick Stats" />
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-3 stagger-children">
             {STATS.map((s) => (
               <StatTile key={s.label} {...s} />
             ))}
@@ -38,7 +39,7 @@ export default function YouthHome() {
 
         <section>
           <SectionTitle title="Upcoming Events" action="See all" />
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 stagger-children">
             {ANNOUNCEMENTS.map((a) => (
               <NeoCard key={a.id} className="p-4">
                 <div className="flex items-start justify-between mb-2">
@@ -63,16 +64,16 @@ export default function YouthHome() {
 
         <section>
           <SectionTitle title="Quick Links" />
-          <div className="grid grid-cols-3 gap-3">
-            <button className="neo-raised neo-interactive rounded-xl p-4 flex flex-col items-center gap-2 text-on-surface-variant" type="button">
+          <div className="grid grid-cols-3 gap-3 stagger-children">
+            <Link href="/bible" className="neo-raised neo-interactive rounded-xl p-4 flex flex-col items-center gap-2 text-on-surface-variant">
               <span className="material-symbols-outlined text-2xl">menu_book</span>
               <span className="text-xs font-semibold">Bible</span>
-            </button>
-            <button className="neo-raised neo-interactive rounded-xl p-4 flex flex-col items-center gap-2 text-on-surface-variant" type="button">
+            </Link>
+            <Link href="/connect/worship" className="neo-raised neo-interactive rounded-xl p-4 flex flex-col items-center gap-2 text-on-surface-variant">
               <span className="material-symbols-outlined text-2xl">auto_awesome</span>
               <span className="text-xs font-semibold">Worship</span>
-            </button>
-            <button className="neo-raised neo-interactive rounded-xl p-4 flex flex-col items-center gap-2 text-on-surface-variant" type="button">
+            </Link>
+            <button onClick={() => {}} className="neo-raised neo-interactive rounded-xl p-4 flex flex-col items-center gap-2 text-on-surface-variant" type="button">
               <span className="material-symbols-outlined text-2xl">chat</span>
               <span className="text-xs font-semibold">Group Chat</span>
             </button>

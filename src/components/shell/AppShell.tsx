@@ -16,13 +16,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [role, setRole] = useState<Role | null>(null);
 
   useEffect(() => {
+    // Seed offline-first data on first visit
+    seedDatabase();
+  }, []);
+
+  useEffect(() => {
     const update = () => {
       const r = getRole() as Role | null;
       setRole(r);
     };
     update();
-    // Seed offline-first data on first visit
-    seedDatabase();
     // listen for storage changes & custom events (login/logout)
     window.addEventListener("storage", update);
     window.addEventListener("aic:auth-change", update);
@@ -38,12 +41,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const hideNav = HIDE_NAV_ROUTES.some(
     (r) => pathname === r || pathname.startsWith(r + "/")
   );
+  const showNav = !hideNav && role !== null;
 
   return (
     <ToastProvider>
       <PageContainer>
         {children}
-        {!hideNav && <BottomNav role={role ?? undefined} />}
+        {showNav && <BottomNav role={role ?? undefined} />}
       </PageContainer>
     </ToastProvider>
   );

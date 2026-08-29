@@ -19,7 +19,7 @@ export default function HymnBook() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Hymn Book" icon="music_note" />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">AIC Hymn Book</h2>
           <p className="text-sm text-on-surface-variant">{HYMNS.length} hymns available</p>
@@ -27,7 +27,7 @@ export default function HymnBook() {
 
         <section>
           <SectionTitle title="Hymns" />
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 stagger-children">
             {HYMNS.map((h) => (
               <NeoCard key={h.id} className="p-4 flex items-center gap-4">
                 <div className="size-12 rounded-xl neo-pressed flex items-center justify-center text-primary shrink-0">

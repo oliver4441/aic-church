@@ -32,7 +32,7 @@ export default function OfferingsPage() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Offerings" icon="payments" />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1">
             Offerings

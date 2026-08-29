@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, useRef } from "react";
 
 type ToastType = "success" | "error" | "info" | "warning";
 
@@ -31,7 +31,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   const addToast = useCallback(
     (message: string, type: ToastType = "info", duration = 3000) => {
-      const id = crypto.randomUUID();
+      const id = typeof crypto !== "undefined" && crypto.randomUUID 
+        ? crypto.randomUUID() 
+        : Math.random().toString(36).substring(2, 9);
       setToasts((prev) => [...prev, { id, message, type, duration }]);
     },
     []
@@ -55,24 +57,33 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {/* Toast container */}
       <div className="fixed top-4 left-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none max-w-md mx-auto safe-top">
         {toasts.map((t) => (
-          <ToastItem key={t.id} toast={t} onDismiss={() => removeToast(t.id)} />
+          <ToastItem key={t.id} toast={t} onDismiss={removeToast} />
         ))}
       </div>
     </ToastContext.Provider>
   );
 }
 
-function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }) {
+function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string) => void }) {
   const [visible, setVisible] = useState(false);
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     requestAnimationFrame(() => setVisible(true));
-    const timer = setTimeout(() => {
+    timerRef.current = window.setTimeout(() => {
       setVisible(false);
-      setTimeout(onDismiss, 300);
+      setTimeout(() => onDismiss(toast.id), 300);
     }, toast.duration);
-    return () => clearTimeout(timer);
-  }, [toast.duration, onDismiss]);
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, [toast.duration, onDismiss, toast.id]);
+
+  const handleDismiss = () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    setVisible(false);
+    setTimeout(() => onDismiss(toast.id), 300);
+  };
 
   const icons: Record<ToastType, string> = {
     success: "check_circle",
@@ -100,10 +111,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
       </span>
       <span className="text-sm font-medium flex-1">{toast.message}</span>
       <button
-        onClick={() => {
-          setVisible(false);
-          setTimeout(onDismiss, 300);
-        }}
+        onClick={handleDismiss}
         className="shrink-0 opacity-80 hover:opacity-100"
         type="button"
         aria-label="Dismiss"

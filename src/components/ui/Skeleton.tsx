@@ -74,10 +74,22 @@ export function SkeletonList({ count = 4 }: { count?: number }) {
   );
 }
 
+const gridColsMap: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "grid-cols-2",
+  3: "grid-cols-3",
+  4: "grid-cols-4",
+};
+
 /** Grid skeleton (for stat tiles or quick actions) */
 export function SkeletonGrid({ count = 4, cols = 2 }: { count?: number; cols?: number }) {
   return (
-    <div className={`grid grid-cols-${cols} gap-3`}>
+    <div
+      role="status"
+      aria-busy="true"
+      className={`grid ${gridColsMap[cols] ?? "grid-cols-2"} gap-3`}
+    >
+      <span className="sr-only">Loading…</span>
       {Array.from({ length: count }).map((_, i) => (
         <SkeletonStat key={i} />
       ))}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { useToast } from "@/components/ui/Toast";
 
 const AMOUNTS = [500, 1000, 2500, 5000, 10000];
 const METHODS = [
@@ -21,14 +22,15 @@ export default function Connect() {
   const [amount, setAmount] = useState(1000);
   const [method, setMethod] = useState("mpesa");
   const [category, setCategory] = useState("tithe");
+  const toast = useToast();
 
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Give" icon="favorite" />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Give</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1">Give</h2>
           <p className="text-sm text-on-surface-variant">Your generosity makes ministry possible</p>
         </section>
 
@@ -89,7 +91,7 @@ export default function Connect() {
           </div>
         </section>
 
-        <button className="w-full bg-primary text-on-primary font-bold py-4 rounded-full neo-raised neo-interactive" type="button">
+        <button onClick={() => toast.success(`Thank you for your generous giving of K ${amount.toLocaleString()}! 🙏`)} className="w-full bg-primary text-on-primary font-bold py-4 rounded-full neo-raised neo-interactive" type="button">
           Give K {amount.toLocaleString()}
         </button>
 

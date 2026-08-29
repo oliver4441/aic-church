@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -13,11 +14,12 @@ const SONGS = [
 ];
 
 export default function Worship() {
+  const [playing, setPlaying] = useState(false);
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Worship" icon="auto_awesome" />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Worship</h2>
           <p className="text-sm text-on-surface-variant">Songs of praise and worship</p>
@@ -40,13 +42,13 @@ export default function Worship() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-6 mt-4">
-            <button className="neo-interactive rounded-full w-10 h-10 flex items-center justify-center opacity-80" type="button">
+            <button className="neo-interactive rounded-full w-10 h-10 flex items-center justify-center opacity-80" type="button" onClick={() => {}}>
               <span className="material-symbols-outlined text-2xl">skip_previous</span>
             </button>
-            <button className="neo-interactive rounded-full w-14 h-14 bg-white/20 flex items-center justify-center" type="button">
-              <span className="material-symbols-outlined text-3xl">pause</span>
+            <button className="neo-interactive rounded-full w-14 h-14 bg-white/20 flex items-center justify-center" type="button" onClick={() => setPlaying(!playing)}>
+              <span className="material-symbols-outlined text-3xl">{playing ? "pause" : "play_arrow"}</span>
             </button>
-            <button className="neo-interactive rounded-full w-10 h-10 flex items-center justify-center opacity-80" type="button">
+            <button className="neo-interactive rounded-full w-10 h-10 flex items-center justify-center opacity-80" type="button" onClick={() => {}}>
               <span className="material-symbols-outlined text-2xl">skip_next</span>
             </button>
           </div>
@@ -54,7 +56,7 @@ export default function Worship() {
 
         <section>
           <SectionTitle title="All Songs" />
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 stagger-children">
             {SONGS.map((s) => (
               <NeoCard key={s.id} className="p-4 flex items-center gap-3">
                 <button className="size-10 rounded-full neo-raised neo-interactive flex items-center justify-center text-primary" type="button">

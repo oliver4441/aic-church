@@ -112,30 +112,53 @@ export default function MemberHome() {
           </div>
         </section>
 
-        {/* Live stream card */}
-        <NeoCard pressed className="h-40 overflow-hidden relative">
-          <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-            <span className="material-symbols-outlined text-primary/30 text-[80px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-              church
-            </span>
-          </div>
-          <div className="absolute top-3 left-3 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-error animate-pulse" />
-            Live Now
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent">
-            <p className="text-white font-semibold text-sm">Sunday Morning Worship</p>
-            <p className="text-white/80 text-xs">10:00 AM - 11:30 AM</p>
-          </div>
-        </NeoCard>
+        {/* Live stream / Next service card */}
+        {(() => {
+          const now = new Date();
+          const isSunday = now.getDay() === 0;
+          const hours = now.getHours();
+          const minutes = now.getMinutes();
+          const isLive = isSunday && hours >= 10 && (hours < 11 || (hours === 11 && minutes <= 30));
 
-        <Link
-          href="/connect/worship"
-          className="block w-full bg-background neo-raised neo-interactive font-semibold text-primary flex items-center justify-center gap-2 py-3 rounded-xl"
-        >
-          <span className="material-symbols-outlined">play_circle</span>
-          Join Live Stream
-        </Link>
+          return (
+            <>
+              <NeoCard pressed className="h-40 overflow-hidden relative">
+                <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
+                  <span className="material-symbols-outlined text-primary/30 text-[80px]" aria-hidden="true" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    church
+                  </span>
+                </div>
+                <div className={`absolute top-3 left-3 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1 ${isLive ? "bg-surface/90 text-primary" : "bg-surface/90 text-on-surface-variant"}`}>
+                  {isLive ? (
+                    <>
+                      <span className="w-2 h-2 rounded-full bg-error animate-pulse" />
+                      Live Now
+                    </>
+                  ) : (
+                    <>
+                      <span className="material-symbols-outlined text-xs" aria-hidden="true">schedule</span>
+                      Next Service
+                    </>
+                  )}
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent">
+                  <p className="text-white font-semibold text-sm">Sunday Morning Worship</p>
+                  <p className="text-white/80 text-xs">{isLive ? "Happening now" : "Sunday 10:00 AM - 11:30 AM"}</p>
+                </div>
+              </NeoCard>
+
+              {isLive && (
+                <Link
+                  href="/connect/worship"
+                  className="block w-full bg-background neo-raised neo-interactive font-semibold text-primary flex items-center justify-center gap-2 py-3 rounded-xl"
+                >
+                  <span className="material-symbols-outlined" aria-hidden="true">play_circle</span>
+                  Join Live Stream
+                </Link>
+              )}
+            </>
+          );
+        })()}
 
         {/* Upcoming Events */}
         <section>

@@ -83,7 +83,7 @@ export default function Attendance() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Attendance" icon="how_to_reg" />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">
             Attendance
@@ -102,7 +102,7 @@ export default function Attendance() {
 
         <section>
           <SectionTitle title="This Week" />
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 stagger-children">
             {FALLBACK_STATS.map((s) => (
               <StatTile key={s.label} {...s} />
             ))}
@@ -111,7 +111,7 @@ export default function Attendance() {
 
         <section>
           <SectionTitle title="Recent Services" action="Export" />
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 stagger-children">
             {recent.map((r, i) => (
               <NeoCard key={i} className="p-4">
                 <div className="flex items-center justify-between mb-2">

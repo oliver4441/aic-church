@@ -55,11 +55,12 @@ export default function NotificationsPage() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Notifications" icon="notifications" />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-3">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-3 animate-page-enter">
         <p className="text-sm text-on-surface-variant mb-2">
           {NOTIFICATIONS.filter((n) => n.unread).length} unread notifications
         </p>
 
+        <div className="flex flex-col gap-3 stagger-children">
         {NOTIFICATIONS.map((n) => (
           <NeoCard
             key={n.id}
@@ -93,7 +94,8 @@ export default function NotificationsPage() {
               <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0 mt-1.5" />
             )}
           </NeoCard>
-        ))}
+        )        )}
+        </div>
       </div>
     </main>
   );
