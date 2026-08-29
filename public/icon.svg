@@ -1,4 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#6366f1"/>
-  <path d="M256 96 L296 224 L432 224 L324 304 L364 432 L256 352 L148 432 L188 304 L80 224 L216 224 Z" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7A2E3A"/>
+      <stop offset="100%" stop-color="#5c1e27"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Church building -->
+  <g fill="none" stroke="#fbf6ec" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Steeple / cross -->
+    <line x1="256" y1="80" x2="256" y2="160"/>
+    <line x1="228" y1="112" x2="284" y2="112"/>
+    <!-- Roof -->
+    <path d="M140 220 L256 160 L372 220"/>
+    <!-- Walls -->
+    <line x1="140" y1="220" x2="140" y2="360"/>
+    <line x1="372" y1="220" x2="372" y2="360"/>
+    <!-- Floor -->
+    <line x1="140" y1="360" x2="372" y2="360"/>
+    <!-- Door arch -->
+    <path d="M228 360 L228 296 Q228 272 256 272 Q284 272 284 296 L284 360"/>
+    <!-- Window arch left -->
+    <path d="M172 240 L172 280 Q172 292 184 292 Q196 292 196 280 L196 240 Q196 228 184 228 Q172 228 172 240Z"/>
+    <!-- Window arch right -->
+    <path d="M316 240 L316 280 Q316 292 328 292 Q340 292 340 280 L340 240 Q340 228 328 228 Q316 228 316 240Z"/>
+    <!-- Circular window -->
+    <circle cx="256" cy="220" r="16"/>
+  </g>
 </svg>

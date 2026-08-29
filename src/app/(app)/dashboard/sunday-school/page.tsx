@@ -12,10 +12,10 @@ const STATS = [
 ];
 
 const CLASSES = [
-  { name: "Beginners (Age 3-5)", teacher: "Sister Mary", attendance: 28, capacity: 35, color: "bg-pink-400" },
-  { name: "Primary (Age 6-9)", teacher: "Brother James", attendance: 34, capacity: 40, color: "bg-blue-400" },
-  { name: "Juniors (Age 10-12)", teacher: "Sister Grace", attendance: 29, capacity: 35, color: "bg-green-400" },
-  { name: "Youth (Age 13-17)", teacher: "Brother David", attendance: 33, capacity: 40, color: "bg-purple-400" },
+  { name: "Beginners (Age 3-5)", teacher: "Sister Mary", attendance: 28, capacity: 35, color: "bg-primary" },
+  { name: "Primary (Age 6-9)", teacher: "Brother James", attendance: 34, capacity: 40, color: "bg-tertiary" },
+  { name: "Juniors (Age 10-12)", teacher: "Sister Grace", attendance: 29, capacity: 35, color: "bg-secondary" },
+  { name: "Youth (Age 13-17)", teacher: "Brother David", attendance: 33, capacity: 40, color: "bg-on-surface-variant" },
 ];
 
 export default function SundaySchool() {
@@ -25,7 +25,7 @@ export default function SundaySchool() {
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">Sunday School</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Sunday School</h2>
           <p className="text-sm text-on-surface-variant">Children and youth Christian education</p>
         </section>
 

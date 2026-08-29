@@ -1,10 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/shell/AppShell";
 
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "AIC Church",
-  description: "African Inland Church companion app",
+  description:
+    "African Inland Church companion app — sermons, prayers, community, and more.",
   applicationName: "AIC Church",
   appleWebApp: {
     capable: true,
@@ -28,7 +42,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#6366f1",
+  themeColor: "#7A2E3A",
 };
 
 export default function RootLayout({
@@ -37,8 +51,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light">
-      <head />
+    <html
+      lang="en"
+      data-theme="light"
+      className={`${display.variable} ${body.variable}`}
+    >
+      <head>
+        {/* iOS PWA meta tags */}
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="AIC Church" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="theme-color" content="#7A2E3A" />
+        {/* Prevent iOS auto-detect phone numbers */}
+        <meta name="format-detection" content="telephone=no" />
+      </head>
       <body className="antialiased font-body">
         <AppShell>{children}</AppShell>
         <script
@@ -49,6 +76,16 @@ export default function RootLayout({
                   navigator.serviceWorker.register('/sw.js').catch(() => {});
                 });
               }
+              // Register background sync when online
+              window.addEventListener('online', () => {
+                if ('serviceWorker' in navigator && 'SyncManager' in window) {
+                  navigator.serviceWorker.ready.then((reg) => {
+                    if (reg.sync) {
+                      reg.sync.register('sync-mutations').catch(() => {});
+                    }
+                  });
+                }
+              });
             `,
           }}
         />

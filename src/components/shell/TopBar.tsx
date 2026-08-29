@@ -29,7 +29,7 @@ export function TopBar({
         </div>
         <div className="flex flex-col leading-tight">
           <span className="text-xs text-on-surface-variant">{greeting}</span>
-          <span className="text-base font-semibold text-on-surface">
+          <span className="text-base font-semibold text-on-surface font-display">
             {name}
           </span>
         </div>

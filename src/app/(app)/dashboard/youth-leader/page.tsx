@@ -25,7 +25,7 @@ export default function YouthLeader() {
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">Youth Dashboard</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Youth Dashboard</h2>
           <p className="text-sm text-on-surface-variant">Manage your youth community</p>
         </section>
 
@@ -50,7 +50,7 @@ export default function YouthLeader() {
                   <p className="font-semibold text-on-surface text-sm">{y.name}</p>
                   <p className="text-xs text-on-surface-variant">{y.age} years &middot; {y.lastSeen}</p>
                 </div>
-                <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${y.status === "Active" ? "bg-green-100 text-green-700" : "bg-surface-container text-on-surface-variant"}`}>
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${y.status === "Active" ? "bg-primary-container text-on-primary-container" : "bg-surface-container text-on-surface-variant"}`}>
                   {y.status}
                 </span>
               </NeoCard>

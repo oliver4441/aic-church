@@ -1,243 +1,337 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { MOCK_USERS, DEMO_PASSWORD, ROLE_LABELS, setSession, findUserByEmail, getUserByRole } from "@/lib/auth";
+import {
+  setSession,
+  findUserByEmail,
+  DEMO_PASSWORD,
+  ROLE_LABELS,
+  type Role,
+} from "@/lib/auth";
 import { getHomeForRole } from "@/lib/roles";
-import type { Role } from "@/lib/auth";
 
-const ROLE_OPTIONS: Role[] = [
-  "MEMBER",
-  "PASTOR",
-  "YOUTH",
-  "YOUTH_LEADER",
-  "WOMENS_MINISTRY",
-  "SUNDAY_SCHOOL",
-  "TREASURY",
-  "ADMIN",
+type DemoAccount = { name: string; email: string; role: Role };
+
+const DEMO_ACCOUNTS: DemoAccount[] = [
+  { name: "Rev. James Mwangi", email: "pastor@aic.local", role: "PASTOR" },
+  { name: "Grace Wanjiku", email: "member@aic.local", role: "MEMBER" },
+  { name: "Brian Otieno", email: "youth@aic.local", role: "YOUTH" },
+  { name: "Linda Akinyi", email: "youth-leader@aic.local", role: "YOUTH_LEADER" },
 ];
 
-export default function Login() {
+export default function LoginPage() {
   const router = useRouter();
-  const [selectedRole, setSelectedRole] = useState<Role>("MEMBER");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState(DEMO_PASSWORD);
-  const [error, setError] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [showResetHint, setShowResetHint] = useState(false);
 
-  // Pre-fill demo creds when role changes
-  useEffect(() => {
-    const user = getUserByRole(selectedRole);
-    if (user) {
-      setEmail(user.email);
-      setPassword(DEMO_PASSWORD);
-      setError("");
+  function routeFor(role: Role) {
+    router.push(getHomeForRole(role));
+  }
+
+  async function finishLogin(emailValue: string) {
+    const user = findUserByEmail(emailValue);
+    if (!user) {
+      setError("We couldn't find an account with that email.");
+      return;
     }
-  }, [selectedRole]);
+    setSession(user);
+    routeFor(user.role);
+  }
 
-  // Initial pre-fill
-  useEffect(() => {
-    const user = getUserByRole("MEMBER");
-    if (user) setEmail(user.email);
-  }, []);
-
-  const handleSignIn = async () => {
-    setError("");
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (!email.trim() || !password.trim()) {
+      setError("Please enter your email and password.");
+      return;
+    }
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, role: selectedRole }),
-      });
-      const data = await res.json();
-      if (data.user) {
-        const user = { ...data.user, avatar: "" };
-        setSession(user as never);
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new Event("aic:auth-change"));
+      // Try the real API first; fall back to the local mock so the demo
+      // works offline / without a backend.
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        if (res.ok) {
+          const session = (await res.json()) as { role?: Role };
+          if (session?.role) {
+            const found = findUserByEmail(email);
+            if (found) {
+              setSession(found);
+              routeFor(found.role);
+              return;
+            }
+          }
         }
-        const home = getHomeForRole(user.role as Role);
-        router.push(home);
-      } else {
-        // Fallback to mock
-        const user = findUserByEmail(email);
-        if (!user) {
-          setError("Sign in failed. Try a demo account below.");
-          return;
-        }
-        setSession(user);
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new Event("aic:auth-change"));
-        }
-        const home = getHomeForRole(user.role);
-        router.push(home);
+      } catch {
+        /* offline — fall through to mock */
       }
-    } catch {
-      const user = findUserByEmail(email);
-      if (!user) {
-        setError("Offline and no matching demo account. Try offline mode with mock creds.");
+
+      // Mock authentication (demo). Password is shared across demo accounts.
+      if (password !== DEMO_PASSWORD) {
+        setError("Incorrect password. Try the demo password shown below.");
         return;
       }
-      setSession(user);
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new Event("aic:auth-change"));
-      }
-      const home = getHomeForRole(user.role);
-      router.push(home);
+      await finishLogin(email);
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  function handleDemo(emailValue: string) {
+    setDemoOpen(false);
+    setLoading(true);
+    setEmail(emailValue);
+    setPassword(DEMO_PASSWORD);
+    // brief tick so the modal closes before navigating
+    setTimeout(() => {
+      finishLogin(emailValue).finally(() => setLoading(false));
+    }, 50);
+  }
 
   return (
-    <main className="min-h-screen flex flex-col bg-background text-on-background pb-24">
-      <section className="flex-1 flex flex-col px-6 pt-12 max-w-md mx-auto w-full">
-        <Link
-          href="/"
-          className="size-10 rounded-full bg-surface-container flex items-center justify-center mb-8 self-start"
-          aria-label="Back"
+    <main className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2">
+      {/* ───────────── Brand panel ───────────── */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary to-[#5c1e27] text-on-primary flex flex-col justify-center px-8 lg:px-16 py-12 lg:py-20">
+        {/* subtle imagery: gold glow + faint church watermark */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(120% 90% at 0% 0%, rgba(181,135,46,0.20), transparent 55%)",
+          }}
+        />
+        <span
+          className="material-symbols-outlined pointer-events-none absolute -bottom-16 -right-12 text-[18rem] leading-none text-on-primary/5 select-none"
+          style={{ fontVariationSettings: "'FILL' 1" }}
         >
-          <span className="material-symbols-outlined">arrow_back</span>
-        </Link>
+          church
+        </span>
 
-        <h1 className="text-3xl font-bold text-on-background mb-2">Welcome back</h1>
-        <p className="text-base text-on-surface-variant mb-6">Sign in to continue with AIC Church.</p>
-
-        {/* Role selector — pill chips */}
-        <div className="mb-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant mb-2 px-1">Select demo role</p>
-          <div className="flex flex-wrap gap-2">
-            {ROLE_OPTIONS.map((role) => {
-              const active = selectedRole === role;
-              return (
-                <button
-                  key={role}
-                  type="button"
-                  onClick={() => setSelectedRole(role)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors ${
-                    active
-                      ? "bg-primary text-on-primary border-primary"
-                      : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-outline"
-                  }`}
-                >
-                  {ROLE_LABELS[role]}
-                </button>
-              );
-            })}
+        <div className="relative z-10 max-w-md">
+          <div className="flex items-center gap-3 mb-10">
+            <span
+              className="material-symbols-outlined text-4xl"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              church
+            </span>
+            <div className="leading-tight">
+              <p className="font-display text-2xl font-semibold">AIC Church</p>
+              <p className="text-sm text-on-primary/70">African Inland Church</p>
+            </div>
           </div>
-          <p className="text-xs text-on-surface-variant mt-2 px-1">
-            Tap a role to pre-fill demo credentials. Password is always <span className="font-mono font-semibold text-on-surface">{DEMO_PASSWORD}</span>
+
+          <h2 className="font-display text-3xl lg:text-4xl leading-[1.15] font-semibold">
+            Walking together in faith, family &amp; service.
+          </h2>
+
+          <p className="mt-6 font-display italic text-on-primary/85 text-lg">
+            &ldquo;For where two or three gather in my name, I am there with
+            them.&rdquo;
           </p>
+          <p className="text-on-primary/60 text-sm mt-1">— Matthew 18:20</p>
         </div>
 
-        <div className="space-y-4">
-          <Field
-            label="Email"
-            type="email"
-            placeholder="you@example.com"
-            icon="mail"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-          />
-          <Field
-            label="Password"
-            type="password"
-            placeholder="Enter demo password"
-            icon="lock"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-          />
+        <p className="relative z-10 mt-12 text-xs text-on-primary/60">
+          © 2026 African Inland Church
+        </p>
+      </section>
 
-          {error && (
-            <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-error-container text-on-error-container text-sm">
-              <span className="material-symbols-outlined text-[18px]">error</span>
-              <span>{error}</span>
+      {/* ───────────── Form panel ───────────── */}
+      <section className="flex items-center justify-center px-6 py-12 bg-background">
+        <div className="w-full max-w-sm">
+          <h1 className="font-display text-3xl font-semibold">Welcome back</h1>
+          <p className="mt-2 text-on-surface-variant">
+            Sign in to continue with your church community.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-on-surface mb-1.5"
+              >
+                Email
+              </label>
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">
+                  mail
+                </span>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full rounded-xl border border-outline-variant bg-surface pl-11 pr-4 py-3 text-on-surface placeholder:text-on-surface-variant/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                />
+              </div>
             </div>
-          )}
+
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-on-surface mb-1.5"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">
+                  lock
+                </span>
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="w-full rounded-xl border border-outline-variant bg-surface pl-11 pr-11 py-3 text-on-surface placeholder:text-on-surface-variant/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-on-surface-variant hover:bg-surface-container transition"
+                >
+                  <span className="material-symbols-outlined text-[20px]">
+                    {showPassword ? "visibility_off" : "visibility"}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {error && (
+              <p className="text-sm text-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-medium text-on-primary transition hover:brightness-110 active:brightness-95 disabled:opacity-60"
+            >
+              {loading ? (
+                <span className="material-symbols-outlined animate-spin text-[20px]">
+                  progress_activity
+                </span>
+              ) : (
+                <>
+                  Sign in
+                  <span className="material-symbols-outlined text-[20px]">
+                    arrow_forward
+                  </span>
+                </>
+              )}
+            </button>
+          </form>
+
+          <div className="mt-4 text-right">
+            <button
+              type="button"
+              onClick={() => setShowResetHint((v) => !v)}
+              className="text-sm text-primary hover:underline"
+            >
+              Forgot your password?
+            </button>
+            {showResetHint && (
+              <p className="mt-2 text-left text-xs text-on-surface-variant">
+                Contact your church administrator to reset your password.
+              </p>
+            )}
+          </div>
+
+          <div className="my-6 flex items-center gap-3 text-on-surface-variant">
+            <span className="h-px flex-1 bg-outline-variant" />
+            <span className="text-xs uppercase tracking-wide">or</span>
+            <span className="h-px flex-1 bg-outline-variant" />
+          </div>
 
           <button
             type="button"
-            onClick={handleSignIn}
-            disabled={loading}
-            className="w-full bg-primary text-on-primary font-semibold text-base py-4 rounded-full mt-2 disabled:opacity-60 transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            onClick={() => setDemoOpen(true)}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface px-4 py-3 font-medium text-on-surface transition hover:bg-surface-container"
           >
-            {loading ? (
-              <>
-                <span className="size-4 rounded-full border-2 border-on-primary border-t-transparent animate-spin" aria-hidden />
-                Signing in…
-              </>
-            ) : (
-              "Sign in"
-            )}
-          </button>
-
-          <div className="rounded-2xl bg-surface-container p-4 flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">Demo accounts</span>
-            <span className="text-xs text-on-surface-variant leading-relaxed">
-              All demo accounts use password <span className="font-mono font-semibold text-on-surface">{DEMO_PASSWORD}</span>. Select a role chip above to auto-fill.
+            <span className="material-symbols-outlined text-[20px]">
+              experiment
             </span>
-          </div>
-        </div>
-
-        <p className="text-center text-sm text-on-surface-variant mt-8">
-          Forgot password? <span className="text-primary font-semibold">Reset</span>
-        </p>
-
-        {/* Quick demo list */}
-        <div className="mt-6 border-t border-outline-variant pt-4">
-          <p className="text-xs font-semibold text-on-surface-variant mb-2">Quick fill</p>
-          <div className="space-y-1.5">
-            {MOCK_USERS.slice(0, 4).map((u) => (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => {
-                  setSelectedRole(u.role);
-                  setEmail(u.email);
-                  setPassword(DEMO_PASSWORD);
-                }}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-left"
-              >
-                <span className="flex items-center gap-2.5">
-                  <span className="size-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-xs font-bold">
-                    {u.avatar}
-                  </span>
-                  <span className="flex flex-col leading-tight">
-                    <span className="text-xs font-semibold text-on-surface">{u.name}</span>
-                    <span className="text-[11px] text-on-surface-variant">{u.email}</span>
-                  </span>
-                </span>
-                <span className="text-[11px] font-semibold px-2 py-1 rounded-full bg-primary-container text-on-primary-container">
-                  {ROLE_LABELS[u.role]}
-                </span>
-              </button>
-            ))}
-          </div>
+            Explore demo accounts
+          </button>
         </div>
       </section>
-    </main>
-  );
-}
 
-function Field({
-  label,
-  icon,
-  ...rest
-}: {
-  label: string;
-  icon: string;
-} & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-on-surface px-1">{label}</span>
-      <div className="flex items-center gap-3 bg-surface-container rounded-2xl px-4 py-3.5">
-        <span className="material-symbols-outlined text-on-surface-variant">{icon}</span>
-        <input {...rest} className="flex-1 bg-transparent text-on-surface text-base outline-none placeholder:text-on-surface-variant" />
-      </div>
-    </label>
+      {/* ───────────── Demo modal ───────────── */}
+      {demoOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          onClick={() => setDemoOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl bg-surface p-6 shadow-xl border border-outline-variant"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="font-display text-xl font-semibold">
+                  Try a demo account
+                </h3>
+                <p className="text-sm text-on-surface-variant mt-1">
+                  Pick a role to explore the app.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDemoOpen(false)}
+                aria-label="Close"
+                className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container transition"
+              >
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-2">
+              {DEMO_ACCOUNTS.map((acc) => (
+                <div
+                  key={acc.email}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-outline-variant bg-background px-4 py-3"
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium text-on-surface truncate">
+                      {acc.name}
+                    </p>
+                    <p className="text-xs text-on-surface-variant">
+                      {ROLE_LABELS[acc.role]}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleDemo(acc.email)}
+                    className="shrink-0 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-on-primary transition hover:brightness-110"
+                  >
+                    Use account
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-4 text-center text-xs text-on-surface-variant">
+              Demo password: <span className="font-medium">{DEMO_PASSWORD}</span>
+            </p>
+          </div>
+        </div>
+      )}
+    </main>
   );
 }

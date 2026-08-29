@@ -22,8 +22,8 @@ export const ROLE_HOME: Record<Role, string> = {
 
 // Role -> allowed routes (prefix match). ADMIN = all.
 export const ROLE_ROUTES: Record<Role, string[]> = {
-  MEMBER: ["/", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/youth", "/home"],
-  YOUTH: ["/", "/youth", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/home"],
+  MEMBER: ["/", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/youth", "/home", "/notifications", "/offerings"],
+  YOUTH: ["/", "/youth", "/bible", "/sermons", "/connect", "/profile", "/announcements", "/home", "/notifications"],
   YOUTH_LEADER: [
     "/",
     "/youth",
@@ -36,6 +36,7 @@ export const ROLE_ROUTES: Record<Role, string[]> = {
     "/announcements",
     "/communications",
     "/home",
+    "/notifications",
   ],
   WOMENS_MINISTRY: [
     "/",
@@ -47,6 +48,7 @@ export const ROLE_ROUTES: Record<Role, string[]> = {
     "/announcements",
     "/womens",
     "/home",
+    "/notifications",
   ],
   SUNDAY_SCHOOL: [
     "/",
@@ -59,6 +61,7 @@ export const ROLE_ROUTES: Record<Role, string[]> = {
     "/announcements",
     "/sunday-school",
     "/home",
+    "/notifications",
   ],
   TREASURY: [
     "/",
@@ -73,6 +76,7 @@ export const ROLE_ROUTES: Record<Role, string[]> = {
     "/profile",
     "/announcements",
     "/home",
+    "/notifications",
   ],
   PASTOR: [
     "/",
@@ -91,6 +95,7 @@ export const ROLE_ROUTES: Record<Role, string[]> = {
     "/reports",
     "/offerings",
     "/home",
+    "/notifications",
   ],
   ADMIN: ["*"],
 };

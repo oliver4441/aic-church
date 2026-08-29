@@ -30,7 +30,7 @@ export default function PastorDashboard() {
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">Good morning, Pastor</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Good morning, Pastor</h2>
           <p className="text-sm text-on-surface-variant">Here is what is happening today</p>
         </section>
 

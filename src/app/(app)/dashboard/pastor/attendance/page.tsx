@@ -28,7 +28,7 @@ export default function QRAttendance() {
 
         <NeoCard className="p-6 text-center">
           <p className="text-xs uppercase tracking-wider text-on-surface-variant mb-3">Service QR Code</p>
-          <div className="mx-auto w-56 h-56 bg-white rounded-2xl p-4 neo-raised flex items-center justify-center">
+            <div className="mx-auto w-56 h-56 bg-surface rounded-2xl p-4 neo-raised flex items-center justify-center">
             <svg viewBox="0 0 100 100" className="w-full h-full">
               <rect x="0" y="0" width="100" height="100" fill="white" />
               {Array.from({ length: 100 }).map((_, i) => {

@@ -2,113 +2,149 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Material Symbols Outlined — self-hosted (offline-first, no external CDN) */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
 :root {
-  --on-tertiary-fixed-variant: #5b21b6;
-  --on-tertiary-container: #3b1f63;
-  --tertiary: #7c3aed;
-  --on-error-container: #991b1b;
-  --surface-dim: #d4d6dc;
-  --primary: #6366f1;
-  --background: #e8eaf0;
-  --outline-variant: #d0d2dc;
-  --on-secondary-container: #585a68;
-  --surface-tint: #6366f1;
-  --primary-fixed: #e0e2ff;
-  --on-background: #2e3040;
-  --secondary-container: #d8dae6;
-  --on-secondary-fixed: #1a1b26;
-  --on-primary: #ffffff;
-  --secondary: #6c6e7e;
-  --on-primary-fixed-variant: #4338ca;
-  --on-surface: #2e3040;
-  --surface-container: #e2e4ea;
-  --surface-bright: #edeef4;
-  --on-secondary: #ffffff;
-  --secondary-fixed: #d8dae6;
-  --surface-container-low: #e5e7ed;
-  --secondary-fixed-dim: #b8baca;
-  --tertiary-fixed: #ede9fe;
-  --surface-container-high: #dcdee4;
-  --on-error: #ffffff;
-  --inverse-surface: #2e3040;
-  --on-primary-container: #e0e2ff;
-  --inverse-primary: #a5b4fc;
-  --surface-container-highest: #d6d8de;
-  --primary-fixed-dim: #a5b4fc;
-  --tertiary-container: #a78bfa;
-  --surface: #e8eaf0;
-  --inverse-on-surface: #e8eaf0;
-  --surface-variant: #dcdee4;
-  --on-tertiary-fixed: #2e1065;
-  --on-surface-variant: #585a68;
-  --on-tertiary: #ffffff;
-  --on-secondary-fixed-variant: #404252;
-  --outline: #8a8c9a;
-  --error: #dc2626;
-  --tertiary-fixed-dim: #c4b5fd;
-  --primary-container: #818cf8;
-  --on-primary-fixed: #1e1b4b;
-  --surface-container-lowest: #f0f2f8;
-  --error-container: #fee2e2;
+  /* Warm & Reverent palette — AIC Church */
+  --background: #f4ede1;
+  --on-background: #2c2521;
+  --surface: #fbf6ec;
+  --on-surface: #2c2521;
+  --surface-variant: #ebe1d0;
+  --on-surface-variant: #776b5c;
+  --surface-dim: #e8decb;
+  --surface-bright: #fbf6ec;
+  --surface-container-lowest: #fdf9f1;
+  --surface-container-low: #f8f1e3;
+  --surface-container: #f3ecdb;
+  --surface-container-high: #eee5d2;
+  --surface-container-highest: #e8dcc6;
+
+  --primary: #7a2e3a;
+  --on-primary: #fdf6ea;
+  --primary-container: #f2dbde;
+  --on-primary-container: #5c1e27;
+  --primary-fixed: #f2dbde;
+  --primary-fixed-dim: #e0bcbf;
+  --on-primary-fixed: #3a0e14;
+  --on-primary-fixed-variant: #7a2e3a;
+  --inverse-primary: #e8b4b8;
+
+  --secondary: #8a6f49;
+  --on-secondary: #fbf6ec;
+  --secondary-container: #ebddc4;
+  --on-secondary-container: #463516;
+  --secondary-fixed: #ebddc4;
+  --secondary-fixed-dim: #d2bc9b;
+  --on-secondary-fixed: #2b1f08;
+  --on-secondary-fixed-variant: #6e5535;
+
+  --tertiary: #b5872e;
+  --on-tertiary: #2c2521;
+  --tertiary-container: #f3e5c1;
+  --on-tertiary-container: #4a3708;
+  --tertiary-fixed: #f3e5c1;
+  --tertiary-fixed-dim: #d9c192;
+  --on-tertiary-fixed: #2c2103;
+  --on-tertiary-fixed-variant: #94701e;
+
+  --error: #b23a3a;
+  --on-error: #fbf6ec;
+  --error-container: #f8dbd9;
+  --on-error-container: #7a1f1f;
+
+  --outline: #c7b8a0;
+  --outline-variant: #e2d6c1;
+  --inverse-surface: #2c2521;
+  --inverse-on-surface: #f4ede1;
+  --surface-tint: #7a2e3a;
 }
 
 .dark {
-  --primary: #a5b4fc;
-  --on-primary: #1e1b4b;
-  --primary-container: #4338ca;
-  --on-primary-container: #e0e2ff;
-  --primary-fixed: #e0e2ff;
-  --primary-fixed-dim: #a5b4fc;
-  --on-primary-fixed: #1e1b4b;
-  --on-primary-fixed-variant: #c7d2fe;
-  --secondary: #b8baca;
-  --on-secondary: #1a1b26;
-  --secondary-container: #404252;
-  --on-secondary-container: #d8dae6;
-  --secondary-fixed: #d8dae6;
-  --secondary-fixed-dim: #b8baca;
-  --on-secondary-fixed: #1a1b26;
-  --on-secondary-fixed-variant: #404252;
-  --tertiary: #c4b5fd;
-  --on-tertiary: #2e1065;
-  --tertiary-container: #5b21b6;
-  --on-tertiary-container: #ede9fe;
-  --tertiary-fixed: #ede9fe;
-  --tertiary-fixed-dim: #c4b5fd;
-  --on-tertiary-fixed: #2e1065;
-  --on-tertiary-fixed-variant: #a78bfa;
-  --error: #fca5a5;
-  --on-error: #7f1d1d;
-  --error-container: #991b1b;
-  --on-error-container: #fee2e2;
-  --background: #0f1115;
-  --on-background: #e2e4ea;
-  --surface: #161922;
-  --on-surface: #e2e4ea;
-  --surface-variant: #2e3040;
-  --on-surface-variant: #d0d2dc;
-  --surface-dim: #0f1115;
-  --surface-bright: #2e3040;
-  --surface-container-lowest: #0a0c11;
-  --surface-container-low: #1a1d28;
-  --surface-container: #1f2230;
-  --surface-container-high: #252838;
-  --surface-container-highest: #2e3040;
-  --outline: #8a8c9a;
-  --outline-variant: #404252;
-  --inverse-surface: #e2e4ea;
-  --inverse-on-surface: #1a1d28;
-  --inverse-primary: #6366f1;
-  --surface-tint: #a5b4fc;
+  --background: #1c1612;
+  --on-background: #f0e4d2;
+  --surface: #251d17;
+  --on-surface: #f0e4d2;
+  --surface-variant: #4a3d30;
+  --on-surface-variant: #d8c7b1;
+  --surface-dim: #1c1612;
+  --surface-bright: #3c2f25;
+  --surface-container-lowest: #15100c;
+  --surface-container-low: #201913;
+  --surface-container: #271f18;
+  --surface-container-high: #322a21;
+  --surface-container-highest: #3d342a;
+
+  --primary: #e7aeb2;
+  --on-primary: #3d0f15;
+  --primary-container: #5c1e27;
+  --on-primary-container: #f2dbde;
+  --primary-fixed: #f2dbde;
+  --primary-fixed-dim: #e0bcbf;
+  --on-primary-fixed: #3a0e14;
+  --on-primary-fixed-variant: #e7aeb2;
+  --inverse-primary: #7a2e3a;
+
+  --secondary: #d4be9c;
+  --on-secondary: #2b1f08;
+  --secondary-container: #463516;
+  --on-secondary-container: #ebddc4;
+  --secondary-fixed: #ebddc4;
+  --secondary-fixed-dim: #d4be9c;
+  --on-secondary-fixed: #2b1f08;
+  --on-secondary-fixed-variant: #d4be9c;
+
+  --tertiary: #e4c67e;
+  --on-tertiary: #2c2103;
+  --tertiary-container: #4a3708;
+  --on-tertiary-container: #f3e5c1;
+  --tertiary-fixed: #f3e5c1;
+  --tertiary-fixed-dim: #d9c192;
+  --on-tertiary-fixed: #2c2103;
+  --on-tertiary-fixed-variant: #e4c67e;
+
+  --error: #f2aeac;
+  --on-error: #6a1717;
+  --error-container: #7a1f1f;
+  --on-error-container: #f8dbd9;
+
+  --outline: #7c6b56;
+  --outline-variant: #4a3d30;
+  --inverse-surface: #f0e4d2;
+  --inverse-on-surface: #251d17;
+  --surface-tint: #e7aeb2;
 }
 
 html,
 body {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), "Plus Jakarta Sans", system-ui, -apple-system,
+    sans-serif;
   background-color: var(--background);
+  background-image: radial-gradient(
+    120% 80% at 50% -10%,
+    rgba(181, 135, 46, 0.07),
+    transparent 60%
+  );
   color: var(--on-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Serif display headings app-wide */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .material-symbols-outlined {
@@ -132,18 +168,37 @@ body {
     "opsz" 24;
 }
 
+/* Flat, elevated surfaces — replaces neumorphism */
 .neo-raised {
-  box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.08), -6px -6px 12px rgba(255, 255, 255, 0.6);
+  background-color: var(--surface);
+  border: 1px solid var(--outline-variant);
+  box-shadow: 0 1px 2px rgba(54, 38, 28, 0.04),
+    0 12px 28px -18px rgba(54, 38, 28, 0.3);
 }
 .neo-pressed {
-  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.06), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  box-shadow: inset 0 1px 2px rgba(54, 38, 28, 0.05);
 }
 .neo-interactive {
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: box-shadow 0.25s ease, transform 0.15s ease,
+    border-color 0.2s ease, background-color 0.2s ease;
+}
+.neo-interactive:hover {
+  border-color: var(--outline);
+  box-shadow: 0 2px 4px rgba(54, 38, 28, 0.06),
+    0 20px 40px -20px rgba(54, 38, 28, 0.38);
 }
 .neo-interactive:active {
-  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.06), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
   transform: scale(0.98);
+  border-color: var(--primary);
+}
+
+/* Accessible focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
 }
 
 .pb-safe {
@@ -162,11 +217,12 @@ body {
   .text-balance {
     text-wrap: balance;
   }
-
+  .text-pretty {
+    text-wrap: pretty;
+  }
   .safe-top {
     padding-top: env(safe-area-inset-top);
   }
-
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }

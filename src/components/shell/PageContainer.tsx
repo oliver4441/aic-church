@@ -9,7 +9,7 @@ export function PageContainer({
 }) {
   return (
     <div
-      className={`max-w-md mx-auto min-h-screen bg-background text-on-background ${className}`}
+      className={`max-w-xl mx-auto min-h-screen bg-background text-on-background ${className}`}
     >
       {children}
     </div>

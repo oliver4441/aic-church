@@ -8,7 +8,7 @@ interface QuickActionProps {
   active?: boolean;
 }
 export function QuickAction({ href, icon, label, onClick, active }: QuickActionProps) {
-  const cls = `flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl neo-raised neo-interactive transition-all ${active ? "text-primary" : "text-on-surface-variant"}`;
+  const cls = `flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl neo-raised neo-interactive transition-all ${active ? "text-primary bg-primary-container" : "text-on-surface-variant"}`;
   const inner = (
     <>
       <span className="material-symbols-outlined text-2xl" data-weight={active ? "fill" : "normal"} style={active ? { fontVariationSettings: "'FILL' 1" } : {}}>{icon}</span>

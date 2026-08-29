@@ -6,6 +6,7 @@ import { PageContainer } from "./PageContainer";
 import { BottomNav } from "./BottomNav";
 import { getRole } from "@/lib/auth";
 import type { Role } from "@/lib/auth";
+import { seedDatabase } from "@/lib/db";
 
 const HIDE_NAV_ROUTES = ["/login"];
 
@@ -19,6 +20,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       setRole(r);
     };
     update();
+    // Seed offline-first data on first visit
+    seedDatabase();
     // listen for storage changes & custom events (login/logout)
     window.addEventListener("storage", update);
     window.addEventListener("aic:auth-change", update);

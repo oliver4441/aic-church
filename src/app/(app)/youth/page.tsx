@@ -23,7 +23,7 @@ export default function YouthHome() {
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">Welcome, Youth</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Welcome, Youth</h2>
           <p className="text-sm text-on-surface-variant">Stay connected with your community</p>
         </section>
 

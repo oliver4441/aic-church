@@ -17,7 +17,7 @@ export default function SermonEntry() {
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-5">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">New Sermon</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">New Sermon</h2>
           <p className="text-sm text-on-surface-variant">Compose and publish your message</p>
         </section>
 

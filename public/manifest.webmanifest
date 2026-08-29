@@ -1,12 +1,14 @@
 {
   "name": "AIC Church",
   "short_name": "AIC",
-  "description": "African Inland Church companion app",
+  "description": "African Inland Church companion app — sermons, prayers, community, and more.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#e8eaf0",
-  "theme_color": "#6366f1",
+  "background_color": "#f4ede1",
+  "theme_color": "#7A2E3A",
+  "categories": ["religion", "social", "lifestyle"],
   "icons": [
     {
       "src": "/icon-192.png",

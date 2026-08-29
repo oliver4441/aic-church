@@ -16,7 +16,7 @@ export default function Communications() {
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-4">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">Messages</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Messages</h2>
           <p className="text-sm text-on-surface-variant">{MESSAGES.filter(m => m.unread).length} unread</p>
         </section>
 

@@ -17,7 +17,7 @@ export default function Sermons() {
 
       <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">Sermons</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Sermons</h2>
           <p className="text-sm text-on-surface-variant">Catch up on every message</p>
         </section>
 

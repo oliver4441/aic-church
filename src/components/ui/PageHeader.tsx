@@ -10,7 +10,7 @@ interface PageHeaderProps {
 }
 export function PageHeader({ title, subtitle, icon, iconFilled, backHref, action }: PageHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 bg-background neo-raised px-6 py-4 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-outline-variant px-6 py-4 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3 min-w-0">
         {backHref ? (
           <Link href={backHref} className="size-9 rounded-full neo-raised neo-interactive flex items-center justify-center shrink-0">

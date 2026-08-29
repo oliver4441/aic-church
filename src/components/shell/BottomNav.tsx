@@ -28,7 +28,7 @@ export function BottomNav({ role = "MEMBER" }: { role?: Role | string }) {
             <Link
               key={item.href}
               href={item.href}
-              className="flex flex-col items-center justify-center gap-0.5 flex-1 py-1 rounded-full"
+              className={`flex flex-col items-center justify-center gap-0.5 flex-1 py-1 rounded-full transition-colors ${active ? "bg-primary-container" : ""}`}
               aria-label={item.label}
             >
               <span

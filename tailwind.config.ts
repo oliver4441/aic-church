@@ -57,6 +57,7 @@ const config: Config = {
         "inverse-on-surface": "var(--inverse-on-surface)",
         "inverse-primary": "var(--inverse-primary)",
         "surface-tint": "var(--surface-tint)",
+        gold: "var(--tertiary)",
       },
       borderRadius: {
         DEFAULT: "0.5rem",
@@ -69,14 +70,20 @@ const config: Config = {
         full: "9999px",
       },
       fontFamily: {
-        headline: ["Plus Jakarta Sans", "sans-serif"],
-        display: ["Plus Jakarta Sans", "sans-serif"],
-        body: ["Plus Jakarta Sans", "sans-serif"],
-        label: ["Plus Jakarta Sans", "sans-serif"],
-        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Fraunces", "serif"],
+        headline: ["var(--font-display)", "Fraunces", "serif"],
+        body: ["var(--font-body)", "Plus Jakarta Sans", "sans-serif"],
+        label: ["var(--font-body)", "Plus Jakarta Sans", "sans-serif"],
+        sans: ["var(--font-body)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
       },
       maxWidth: {
         md: "28rem",
+        xl: "36rem",
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(54,38,28,0.04), 0 12px 28px -18px rgba(54,38,28,0.30)",
+        "card-hover":
+          "0 2px 4px rgba(54,38,28,0.06), 0 20px 40px -20px rgba(54,38,28,0.38)",
       },
     },
   },
