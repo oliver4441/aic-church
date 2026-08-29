@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   setSession,
   findUserByEmail,
@@ -53,8 +54,6 @@ export default function LoginPage() {
     }
     setLoading(true);
     try {
-      // Try the real API first; fall back to the local mock so the demo
-      // works offline / without a backend.
       try {
         const res = await fetch("/api/auth/login", {
           method: "POST",
@@ -73,10 +72,8 @@ export default function LoginPage() {
           }
         }
       } catch {
-        /* offline — fall through to mock */
+        /* offline */
       }
-
-      // Mock authentication (demo). Password is shared across demo accounts.
       if (password !== DEMO_PASSWORD) {
         setError("Incorrect password. Try the demo password shown below.");
         return;
@@ -92,79 +89,141 @@ export default function LoginPage() {
     setLoading(true);
     setEmail(emailValue);
     setPassword(DEMO_PASSWORD);
-    // brief tick so the modal closes before navigating
     setTimeout(() => {
       finishLogin(emailValue).finally(() => setLoading(false));
     }, 50);
   }
 
   return (
-    <main className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2">
-      {/* ───────────── Brand panel ───────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary to-[#5c1e27] text-on-primary flex flex-col justify-center px-8 lg:px-16 py-12 lg:py-20">
-        {/* subtle imagery: gold glow + faint church watermark */}
+    <main className="min-h-dvh flex flex-col lg:grid lg:grid-cols-2">
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          BRAND PANEL
+          Matches landing page gradient + cross + gold
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="relative overflow-hidden flex flex-col justify-between lg:justify-center px-6 py-8 lg:px-16 lg:py-0 min-h-[40vh] lg:min-h-screen">
+        {/* Background — same as landing page */}
         <div
-          className="pointer-events-none absolute inset-0"
+          className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(120% 90% at 0% 0%, rgba(181,135,46,0.20), transparent 55%)",
+              "linear-gradient(175deg, #7a2e3a 0%, #5c1e27 40%, #3a0e14 80%, #1c0a0e 100%)",
           }}
         />
-        <span
-          className="material-symbols-outlined pointer-events-none absolute -bottom-16 -right-12 text-[18rem] leading-none text-on-primary/5 select-none"
-          style={{ fontVariationSettings: "'FILL' 1" }}
-        >
-          church
-        </span>
-
-        <div className="relative z-10 max-w-md">
-          <div className="flex items-center gap-3 mb-10">
-            <span
-              className="material-symbols-outlined text-4xl"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              church
-            </span>
-            <div className="leading-tight">
-              <p className="font-display text-2xl font-semibold">AIC Church</p>
-              <p className="text-sm text-on-primary/70">African Inland Church</p>
-            </div>
-          </div>
-
-          <h2 className="font-display text-3xl lg:text-4xl leading-[1.15] font-semibold">
-            Walking together in faith, family &amp; service.
-          </h2>
-
-          <p className="mt-6 font-display italic text-on-primary/85 text-lg">
-            &ldquo;For where two or three gather in my name, I am there with
-            them.&rdquo;
-          </p>
-          <p className="text-on-primary/60 text-sm mt-1">— Matthew 18:20</p>
+        {/* Gold warmth */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 25% 0%, rgba(181,135,46,0.18) 0%, transparent 55%)",
+          }}
+        />
+        {/* SVG cross watermark */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <svg
+            viewBox="0 0 200 260"
+            className="w-40 lg:w-52 h-auto opacity-[0.04]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <line x1="100" y1="20" x2="100" y2="240" className="text-white" />
+            <line x1="40" y1="80" x2="160" y2="80" className="text-white" />
+          </svg>
         </div>
 
-        <p className="relative z-10 mt-12 text-xs text-on-primary/60">
-          © 2026 African Inland Church
-        </p>
-      </section>
+        {/* Top bar */}
+        <div className="relative z-10 flex items-center justify-between safe-top">
+          <Link href="/" className="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" className="w-7 h-7 text-tertiary" fill="currentColor">
+              <path d="M12 2L14 8H20L15 12L17 18L12 14L7 18L9 12L4 8H10L12 2Z" />
+            </svg>
+            <span className="font-display text-lg font-bold text-on-primary tracking-tight">
+              AIC
+            </span>
+          </Link>
+          <Link
+            href="/"
+            className="text-sm font-medium text-on-primary/60 hover:text-on-primary transition-colors"
+          >
+            Back
+          </Link>
+        </div>
 
-      {/* ───────────── Form panel ───────────── */}
-      <section className="flex items-center justify-center px-6 py-12 bg-background">
-        <div className="w-full max-w-sm">
-          <h1 className="font-display text-3xl font-semibold">Welcome back</h1>
-          <p className="mt-2 text-on-surface-variant">
-            Sign in to continue with your church community.
+        {/* Brand content */}
+        <div className="relative z-10 mt-8 lg:mt-0 lg:flex lg:flex-col lg:justify-center">
+          <div className="flex items-center gap-2.5 mb-5 animate-fade-in">
+            <div className="w-6 h-px bg-tertiary/50" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-tertiary/70">
+              African Inland Church
+            </span>
+          </div>
+
+          <h1
+            className="animate-fade-in"
+            style={{ animationDelay: "0.1s" }}
+          >
+            <span className="block font-display text-[2rem] lg:text-[2.5rem] font-bold text-on-primary leading-[1.05] tracking-tight">
+              Welcome
+            </span>
+            <span className="block font-display text-[2rem] lg:text-[2.5rem] font-bold text-tertiary leading-[1.05] tracking-tight italic">
+              home.
+            </span>
+          </h1>
+
+          <p
+            className="mt-4 text-[15px] text-on-primary/50 max-w-[18rem] leading-relaxed animate-fade-in"
+            style={{ animationDelay: "0.2s" }}
+          >
+            Sign in to access your church community, sermons, and prayers.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
-            <div>
+          {/* Scripture */}
+          <div
+            className="mt-6 pl-4 border-l border-tertiary/30 animate-fade-in"
+            style={{ animationDelay: "0.3s" }}
+          >
+            <p className="text-xs text-on-primary/35 italic leading-relaxed">
+              &ldquo;I am the good shepherd. I know my sheep and my sheep know
+              me.&rdquo;
+            </p>
+            <p className="text-[10px] text-on-primary/20 mt-1 font-medium">
+              John 10:14
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom fade on mobile */}
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent pointer-events-none lg:hidden" />
+      </section>
+
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          FORM PANEL
+          Clean, warm, focused.
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="flex-1 flex items-center justify-center px-6 py-10 lg:py-12 bg-background">
+        <div className="w-full max-w-sm">
+          {/* Form header */}
+          <div className="mb-8 animate-fade-in" style={{ animationDelay: "0.15s" }}>
+            <h2 className="font-display text-[1.65rem] font-bold text-on-background leading-tight">
+              Sign in to your account
+            </h2>
+            <p className="text-sm text-on-surface-variant mt-1.5">
+              Enter your church email to continue.
+            </p>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            {/* Email */}
+            <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-on-surface mb-1.5"
+                className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2"
               >
                 Email
               </label>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">
+                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-lg">
                   mail
                 </span>
                 <input
@@ -173,21 +232,22 @@ export default function LoginPage() {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full rounded-xl border border-outline-variant bg-surface pl-11 pr-4 py-3 text-on-surface placeholder:text-on-surface-variant/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                  placeholder="you@aic-church.org"
+                  className="w-full rounded-xl border border-outline-variant/60 bg-surface pl-11 pr-4 py-3.5 text-[15px] text-on-surface placeholder:text-on-surface-variant/40 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             </div>
 
-            <div>
+            {/* Password */}
+            <div className="animate-fade-in" style={{ animationDelay: "0.25s" }}>
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-on-surface mb-1.5"
+                className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2"
               >
                 Password
               </label>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">
+                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-lg">
                   lock
                 </span>
                 <input
@@ -196,98 +256,145 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full rounded-xl border border-outline-variant bg-surface pl-11 pr-11 py-3 text-on-surface placeholder:text-on-surface-variant/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                  placeholder="Enter your password"
+                  className="w-full rounded-xl border border-outline-variant/60 bg-surface pl-11 pr-12 py-3.5 text-[15px] text-on-surface placeholder:text-on-surface-variant/40 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-on-surface-variant hover:bg-surface-container transition"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-on-surface-variant/60 hover:text-on-surface-variant transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[20px]">
+                  <span className="material-symbols-outlined text-lg">
                     {showPassword ? "visibility_off" : "visibility"}
                   </span>
                 </button>
               </div>
             </div>
 
+            {/* Error */}
             {error && (
-              <p className="text-sm text-error" role="alert">
+              <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-error-container text-on-error-container text-sm animate-fade-in">
+                <span className="material-symbols-outlined text-lg">error</span>
                 {error}
-              </p>
+              </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-medium text-on-primary transition hover:brightness-110 active:brightness-95 disabled:opacity-60"
-            >
-              {loading ? (
-                <span className="material-symbols-outlined animate-spin text-[20px]">
-                  progress_activity
-                </span>
-              ) : (
-                <>
-                  Sign in
-                  <span className="material-symbols-outlined text-[20px]">
-                    arrow_forward
+            {/* Submit */}
+            <div className="animate-fade-in" style={{ animationDelay: "0.3s" }}>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-primary text-on-primary font-bold text-[15px] py-3.5 transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 shadow-lg shadow-primary/15"
+              >
+                {loading ? (
+                  <span className="material-symbols-outlined animate-spin text-lg">
+                    progress_activity
                   </span>
-                </>
-              )}
-            </button>
+                ) : (
+                  <>
+                    Sign in
+                    <svg viewBox="0 0 20 20" className="w-4 h-4" fill="currentColor">
+                      <path
+                        fillRule="evenodd"
+                        d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                      />
+                    </svg>
+                  </>
+                )}
+              </button>
+            </div>
           </form>
 
-          <div className="mt-4 text-right">
+          {/* Forgot password */}
+          <div className="mt-4 animate-fade-in" style={{ animationDelay: "0.35s" }}>
             <button
               type="button"
               onClick={() => setShowResetHint((v) => !v)}
-              className="text-sm text-primary hover:underline"
+              className="text-sm text-on-surface-variant hover:text-primary transition-colors"
             >
               Forgot your password?
             </button>
             {showResetHint && (
-              <p className="mt-2 text-left text-xs text-on-surface-variant">
-                Contact your church administrator to reset your password.
+              <p className="mt-2 text-xs text-on-surface-variant/70 leading-relaxed animate-fade-in">
+                Contact your church administrator to reset your password, or
+                try a demo account below.
               </p>
             )}
           </div>
 
-          <div className="my-6 flex items-center gap-3 text-on-surface-variant">
-            <span className="h-px flex-1 bg-outline-variant" />
-            <span className="text-xs uppercase tracking-wide">or</span>
-            <span className="h-px flex-1 bg-outline-variant" />
+          {/* Divider */}
+          <div
+            className="my-7 flex items-center gap-3 animate-fade-in"
+            style={{ animationDelay: "0.4s" }}
+          >
+            <span className="h-px flex-1 bg-outline-variant/50" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/50">
+              or
+            </span>
+            <span className="h-px flex-1 bg-outline-variant/50" />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setDemoOpen(true)}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface px-4 py-3 font-medium text-on-surface transition hover:bg-surface-container"
+          {/* Demo accounts */}
+          <div className="animate-fade-in" style={{ animationDelay: "0.45s" }}>
+            <button
+              type="button"
+              onClick={() => setDemoOpen(true)}
+              className="w-full flex items-center justify-center gap-2.5 rounded-xl border border-outline-variant/50 bg-surface/50 text-on-surface font-semibold text-[15px] py-3.5 transition-all hover:bg-surface hover:border-outline-variant active:scale-[0.98]"
+            >
+              <span className="material-symbols-outlined text-lg text-on-surface-variant">
+                experiment
+              </span>
+              Explore demo accounts
+            </button>
+            <p className="text-center text-[11px] text-on-surface-variant/40 mt-3">
+              Try the app with a sample role — no account needed.
+            </p>
+          </div>
+
+          {/* Back to landing */}
+          <div
+            className="mt-8 text-center animate-fade-in"
+            style={{ animationDelay: "0.5s" }}
           >
-            <span className="material-symbols-outlined text-[20px]">
-              experiment
-            </span>
-            Explore demo accounts
-          </button>
+            <Link
+              href="/"
+              className="text-sm text-on-surface-variant/60 hover:text-primary transition-colors"
+            >
+              &larr; Back to home
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* ───────────── Demo modal ───────────── */}
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          DEMO ACCOUNTS BOTTOM SHEET
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       {demoOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center"
           onClick={() => setDemoOpen(false)}
         >
+          {/* Backdrop */}
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
+
+          {/* Sheet */}
           <div
-            className="w-full max-w-sm rounded-2xl bg-surface p-6 shadow-xl border border-outline-variant"
+            className="relative w-full max-w-md bg-surface rounded-t-2xl sm:rounded-2xl shadow-2xl animate-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between">
+            {/* Handle */}
+            <div className="flex justify-center pt-3 sm:hidden">
+              <div className="w-10 h-1 rounded-full bg-outline-variant" />
+            </div>
+
+            {/* Header */}
+            <div className="flex items-start justify-between px-6 pt-5 pb-2">
               <div>
-                <h3 className="font-display text-xl font-semibold">
+                <h3 className="font-display text-lg font-bold text-on-surface">
                   Try a demo account
                 </h3>
-                <p className="text-sm text-on-surface-variant mt-1">
+                <p className="text-sm text-on-surface-variant mt-0.5">
                   Pick a role to explore the app.
                 </p>
               </div>
@@ -295,40 +402,48 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => setDemoOpen(false)}
                 aria-label="Close"
-                className="rounded-lg p-1.5 text-on-surface-variant hover:bg-surface-container transition"
+                className="size-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors"
               >
-                <span className="material-symbols-outlined">close</span>
+                <span className="material-symbols-outlined text-xl">close</span>
               </button>
             </div>
 
-            <div className="mt-5 space-y-2">
+            {/* Accounts */}
+            <div className="px-6 pb-3 pt-2 space-y-2">
               {DEMO_ACCOUNTS.map((acc) => (
-                <div
+                <button
                   key={acc.email}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-outline-variant bg-background px-4 py-3"
+                  type="button"
+                  onClick={() => handleDemo(acc.email)}
+                  className="w-full flex items-center gap-4 p-4 rounded-xl border border-outline-variant/40 bg-background hover:border-outline-variant hover:bg-surface transition-all text-left active:scale-[0.98]"
                 >
-                  <div className="min-w-0">
-                    <p className="font-medium text-on-surface truncate">
+                  <div className="size-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                    <span className="text-xs font-bold">
+                      {acc.name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-on-surface text-sm truncate">
                       {acc.name}
                     </p>
                     <p className="text-xs text-on-surface-variant">
                       {ROLE_LABELS[acc.role]}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDemo(acc.email)}
-                    className="shrink-0 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-on-primary transition hover:brightness-110"
-                  >
-                    Use account
-                  </button>
-                </div>
+                  <span className="material-symbols-outlined text-on-surface-variant/40 text-xl">
+                    arrow_forward
+                  </span>
+                </button>
               ))}
             </div>
 
-            <p className="mt-4 text-center text-xs text-on-surface-variant">
-              Demo password: <span className="font-medium">{DEMO_PASSWORD}</span>
-            </p>
+            {/* Password hint */}
+            <div className="px-6 pb-8 pt-2">
+              <div className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface-variant text-xs">
+                <span className="material-symbols-outlined text-sm">info</span>
+                Demo password: <span className="font-bold text-on-surface">{DEMO_PASSWORD}</span>
+              </div>
+            </div>
           </div>
         </div>
       )}
