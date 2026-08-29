@@ -19,6 +19,19 @@ export async function POST(request: NextRequest) {
       "INSERT INTO announcements (id, title, body, author, tag, pinned) VALUES (?, ?, ?, ?, ?, ?)",
       [id, title, text, author, tag, pinned ? 1 : 0]
     );
+    // Fire-and-forget: send push notification to all subscribers
+    try {
+      const sendPayload = JSON.stringify({ title, body: text, url: "/announcements" });
+      // Non-blocking push send — don't wait for it
+      fetch(new URL("/api/notifications/send", request.url), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: sendPayload,
+      }).catch(() => {});
+    } catch {
+      // Non-critical — push is best-effort
+    }
+
     return ok({ id, title, body: text, author, tag, pinned }, { status: 201 });
   } catch {
     return bad("Server error", 500);
