@@ -1,10 +1,10 @@
 "use client";
 
-type Role = "member" | "pastor" | "admin";
+import { Role, ROLE_LABELS } from "@/lib/auth";
 
 export function TopBar({
   name,
-  role = "member",
+  role = "MEMBER",
   avatarInitials,
 }: {
   name: string;
@@ -35,7 +35,7 @@ export function TopBar({
         </div>
       </div>
       <span className="px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold uppercase tracking-wide">
-        {role}
+        {ROLE_LABELS[role]}
       </span>
     </header>
   );

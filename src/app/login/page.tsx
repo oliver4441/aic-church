@@ -32,7 +32,12 @@ export default function LoginPage() {
   const [showResetHint, setShowResetHint] = useState(false);
 
   function routeFor(role: Role) {
-    router.push(getHomeForRole(role));
+    const onboardingDone = typeof window !== "undefined" && localStorage.getItem("aic_onboarding_done");
+    if (!onboardingDone) {
+      router.push("/onboarding");
+    } else {
+      router.push(getHomeForRole(role));
+    }
   }
 
   async function finishLogin(emailValue: string) {

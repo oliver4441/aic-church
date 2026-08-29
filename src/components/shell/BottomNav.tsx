@@ -5,17 +5,9 @@ import { usePathname } from "next/navigation";
 import { NAV_BY_ROLE, getNavForRole } from "@/lib/roles";
 import type { Role } from "@/lib/auth";
 
-// Keep legacy lowercase mapping for backward compat
-const legacyRoleMap: Record<string, Role> = {
-  member: "MEMBER",
-  pastor: "PASTOR",
-  admin: "ADMIN",
-};
-
-export function BottomNav({ role = "MEMBER" }: { role?: Role | string }) {
+export function BottomNav({ role = "MEMBER" }: { role?: Role }) {
   const pathname = usePathname();
-  const normalized = (legacyRoleMap[String(role).toLowerCase()] ?? (role as Role)) as Role;
-  const items = getNavForRole(normalized) ?? NAV_BY_ROLE.MEMBER;
+  const items = getNavForRole(role) ?? NAV_BY_ROLE.MEMBER;
 
   return (
     <nav className="fixed bottom-0 inset-x-0 z-40 bg-surface-container border-t border-outline-variant safe-bottom">

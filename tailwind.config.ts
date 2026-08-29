@@ -58,6 +58,8 @@ const config: Config = {
         "inverse-primary": "var(--inverse-primary)",
         "surface-tint": "var(--surface-tint)",
         gold: "var(--tertiary)",
+        "surface-low": "var(--surface-low)",
+        "surface-high": "var(--surface-high)",
       },
       borderRadius: {
         DEFAULT: "0.5rem",
@@ -84,6 +86,10 @@ const config: Config = {
         card: "0 1px 2px rgba(54,38,28,0.04), 0 12px 28px -18px rgba(54,38,28,0.30)",
         "card-hover":
           "0 2px 4px rgba(54,38,28,0.06), 0 20px 40px -20px rgba(54,38,28,0.38)",
+        "elevation-1": "var(--shadow-elevation-1)",
+        "elevation-2": "var(--shadow-elevation-2)",
+        "elevation-3": "var(--shadow-elevation-3)",
+        "elevation-4": "var(--shadow-elevation-4)",
       },
     },
   },
