@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { d1Query, ok, bad } from "@/lib/d1";
 
+export const runtime = "edge";
+
 export async function GET() {
   const result = await d1Query("SELECT id, title, body, author, tag, pinned, created_at FROM announcements ORDER BY pinned DESC, created_at DESC");
   const list = result?.result?.[0]?.results || [];

@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { d1Query, ok, bad } from "@/lib/d1";
 
+export const runtime = "edge";
+
 export async function GET() {
   const result = await d1Query(`
     SELECT 

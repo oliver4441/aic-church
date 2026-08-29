@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { d1Query, ok, bad } from "@/lib/d1";
 
+export const runtime = "edge";
+
 export async function POST(request: NextRequest) {
   try {
     const { op, table, record_id, payload } = await request.json();

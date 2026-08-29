@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+export const runtime = "edge";
+
 const CF_ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID || "d72ce43173dcb9911a4284a3c8579218";
 const CF_API = "https://api.cloudflare.com/client/v4";
 const CF_D1 = process.env.CLOUDFLARE_D1_ID || "93f8d7cb-aca9-47c5-a9b5-661f34eac096";
