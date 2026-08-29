@@ -11,6 +11,7 @@ import {
   type Role,
 } from "@/lib/auth";
 import { getHomeForRole } from "@/lib/roles";
+import { useForm, type FormErrors } from "@/lib/useForm";
 
 type DemoAccount = { name: string; email: string; role: Role };
 
@@ -23,16 +24,59 @@ const DEMO_ACCOUNTS: DemoAccount[] = [
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [demoOpen, setDemoOpen] = useState(false);
   const [showResetHint, setShowResetHint] = useState(false);
 
+  const form = useForm({
+    initialValues: { email: "", password: "" },
+    validate: (vals) => {
+      const errs: FormErrors = {};
+      if (!vals.email.trim()) errs.email = "Please enter your email.";
+      if (!vals.password.trim()) errs.password = "Please enter your password.";
+      return errs;
+    },
+    onSubmit: async (vals) => {
+      setError(null);
+      setLoading(true);
+      try {
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: vals.email, password: vals.password }),
+          });
+          if (res.ok) {
+            const session = (await res.json()) as { role?: Role };
+            if (session?.role) {
+              const found = findUserByEmail(vals.email);
+              if (found) {
+                setSession(found);
+                routeFor(found.role);
+                return;
+              }
+            }
+          }
+        } catch {
+          /* offline */
+        }
+        if (vals.password !== DEMO_PASSWORD) {
+          setError("Incorrect password. Try the demo password shown below.");
+          return;
+        }
+        await finishLogin(vals.email);
+      } finally {
+        setLoading(false);
+      }
+    },
+  });
+
   function routeFor(role: Role) {
-    const onboardingDone = typeof window !== "undefined" && localStorage.getItem("aic_onboarding_done");
+    const onboardingDone =
+      typeof window !== "undefined" &&
+      localStorage.getItem("aic_onboarding_done");
     if (!onboardingDone) {
       router.push("/onboarding");
     } else {
@@ -50,50 +94,11 @@ export default function LoginPage() {
     routeFor(user.role);
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    if (!email.trim() || !password.trim()) {
-      setError("Please enter your email and password.");
-      return;
-    }
-    setLoading(true);
-    try {
-      try {
-        const res = await fetch("/api/auth/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password }),
-        });
-        if (res.ok) {
-          const session = (await res.json()) as { role?: Role };
-          if (session?.role) {
-            const found = findUserByEmail(email);
-            if (found) {
-              setSession(found);
-              routeFor(found.role);
-              return;
-            }
-          }
-        }
-      } catch {
-        /* offline */
-      }
-      if (password !== DEMO_PASSWORD) {
-        setError("Incorrect password. Try the demo password shown below.");
-        return;
-      }
-      await finishLogin(email);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   function handleDemo(emailValue: string) {
     setDemoOpen(false);
+    form.handleChange("email", emailValue);
+    form.handleChange("password", DEMO_PASSWORD);
     setLoading(true);
-    setEmail(emailValue);
-    setPassword(DEMO_PASSWORD);
     setTimeout(() => {
       finishLogin(emailValue).finally(() => setLoading(false));
     }, 50);
@@ -218,7 +223,7 @@ export default function LoginPage() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <form onSubmit={form.handleSubmit} className="space-y-4" noValidate>
             {/* Email */}
             <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
               <label
@@ -235,12 +240,18 @@ export default function LoginPage() {
                   id="email"
                   type="email"
                   autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  value={form.values.email}
+                  onChange={(e) => form.handleChange("email", e.target.value)}
+                  onBlur={() => form.handleBlur("email")}
                   placeholder="you@aic-church.org"
                   className="w-full rounded-xl border border-outline-variant/60 bg-surface pl-11 pr-4 py-3.5 text-[15px] text-on-surface placeholder:text-on-surface-variant/40 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
+              {form.touched.email && form.errors.email && (
+                <p className="mt-1.5 text-xs text-error animate-fade-in">
+                  {form.errors.email}
+                </p>
+              )}
             </div>
 
             {/* Password */}
@@ -259,8 +270,9 @@ export default function LoginPage() {
                   id="password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  value={form.values.password}
+                  onChange={(e) => form.handleChange("password", e.target.value)}
+                  onBlur={() => form.handleBlur("password")}
                   placeholder="Enter your password"
                   className="w-full rounded-xl border border-outline-variant/60 bg-surface pl-11 pr-12 py-3.5 text-[15px] text-on-surface placeholder:text-on-surface-variant/40 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
@@ -275,6 +287,11 @@ export default function LoginPage() {
                   </span>
                 </button>
               </div>
+              {form.touched.password && form.errors.password && (
+                <p className="mt-1.5 text-xs text-error animate-fade-in">
+                  {form.errors.password}
+                </p>
+              )}
             </div>
 
             {/* Error */}
@@ -303,6 +320,7 @@ export default function LoginPage() {
                       <path
                         fillRule="evenodd"
                         d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                        clipRule="evenodd"
                       />
                     </svg>
                   </>

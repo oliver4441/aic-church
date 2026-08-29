@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { PageContainer } from "./PageContainer";
 import { BottomNav } from "./BottomNav";
+import { SyncStatusBar } from "./SyncStatusBar";
 import { getRole } from "@/lib/auth";
 import type { Role } from "@/lib/auth";
 import { seedDatabase } from "@/lib/db";
 import { ToastProvider } from "@/components/ui/Toast";
+import { SyncProvider } from "@/lib/sync-context";
 
 const HIDE_NAV_ROUTES = ["/login"];
 
@@ -44,11 +46,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const showNav = !hideNav && role !== null;
 
   return (
-    <ToastProvider>
-      <PageContainer>
-        {children}
-        {showNav && <BottomNav role={role ?? undefined} />}
-      </PageContainer>
-    </ToastProvider>
+    <SyncProvider>
+      <ToastProvider>
+        <SyncStatusBar />
+        <PageContainer>
+          {children}
+          {showNav && <BottomNav role={role ?? undefined} />}
+        </PageContainer>
+      </ToastProvider>
+    </SyncProvider>
   );
 }

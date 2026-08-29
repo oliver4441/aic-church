@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { StatTile } from "@/components/ui/StatTile";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { Icon } from "@/components/ui/Icon";
 
 const STATS = [
   { label: "Total Members", value: 1247, icon: "groups", trend: "+12 this month", trendUp: true },
@@ -28,7 +29,7 @@ export default function PastorDashboard() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Pastor" subtitle="Good morning, Pastor Eli" icon="church" iconFilled />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Good morning, Pastor</h2>
           <p className="text-sm text-on-surface-variant">Here is what is happening today</p>
@@ -53,16 +54,14 @@ export default function PastorDashboard() {
               <NeoCard key={a.id} className="p-4">
                 <div className="flex items-start gap-3">
                   <div className={`size-10 rounded-full neo-raised flex items-center justify-center shrink-0 ${a.type === "approval" ? "text-primary" : "text-tertiary"}`}>
-                    <span className="material-symbols-outlined text-xl">
-                      {a.type === "approval" ? "approval" : "favorite"}
-                    </span>
+                    <Icon name={a.type === "approval" ? "approval" : "favorite"} size="md" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-on-surface text-sm">{a.title}</p>
                     <p className="text-xs text-on-surface-variant mt-0.5">{a.subtitle}</p>
                     <p className="text-[11px] text-on-surface-variant mt-1" dangerouslySetInnerHTML={{ __html: a.meta }} />
                   </div>
-                  <span className="material-symbols-outlined text-on-surface-variant text-lg">chevron_right</span>
+                  <Icon name="chevron_right" size="md" className="text-on-surface-variant" />
                 </div>
               </NeoCard>
             ))}
@@ -71,9 +70,9 @@ export default function PastorDashboard() {
 
         <section>
           <SectionTitle title="Ministry Activity" icon="church" />
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 stagger-children">
             {FEED.map((f, i) => (
-              <NeoCard key={i} className="p-4 flex items-start gap-3">
+              <NeoCard key={i} className="p-4 flex items-start gap-3 transition-token hover:shadow-elevation-1">
                 <div className="size-8 rounded-full neo-pressed flex items-center justify-center text-primary text-xs font-bold shrink-0">
                   {f.time}
                 </div>

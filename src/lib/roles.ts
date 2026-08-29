@@ -1,4 +1,5 @@
 import type { Role } from "./auth";
+export { OFFICES, hasCapability, getOfficeLabel } from "./offices";
 
 export type NavItem = {
   label: string;

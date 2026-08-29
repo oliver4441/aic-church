@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { StatTile } from "@/components/ui/StatTile";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { Icon } from "@/components/ui/Icon";
 
 const STATS = [
   { label: "Sept Tithes", value: "K 245K", icon: "volunteer_activism", trend: "+4%", trendUp: true },
@@ -27,7 +28,7 @@ export default function Treasury() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Treasury" icon="account_balance" />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Treasury</h2>
           <p className="text-sm text-on-surface-variant">Church finances and giving</p>
@@ -53,11 +54,9 @@ export default function Treasury() {
           <div className="flex flex-col gap-2">
             {TRANSACTIONS.map((t) => (
               <NeoCard key={t.id} className="p-4 flex items-center gap-3">
-                <div className="size-10 rounded-full neo-raised flex items-center justify-center text-primary shrink-0">
-                  <span className="material-symbols-outlined text-lg">
-                    {t.method === "M-Pesa" ? "phone_android" : t.method === "Cash" ? "payments" : "account_balance"}
-                  </span>
-                </div>
+                  <div className="size-10 rounded-full neo-raised flex items-center justify-center text-primary shrink-0">
+                    <Icon name={t.method === "M-Pesa" ? "phone_android" : t.method === "Cash" ? "payments" : "account_balance"} size="md" />
+                  </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-on-surface text-sm">{t.name}</p>
                   <p className="text-xs text-on-surface-variant">{t.method} &middot; {t.date}</p>

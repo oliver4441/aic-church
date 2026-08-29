@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect } from "react";
 import Link from "next/link";
+import { usePWAInstall } from "@/components/pwa/PWAInstallProvider";
 
 /**
  * AIC Church — Landing Page
@@ -8,6 +12,24 @@ import Link from "next/link";
  * No generic templates. Every element earned its place.
  */
 export default function LandingPage() {
+  const { setShowBanner, isIOS } = usePWAInstall();
+
+  useEffect(() => {
+    const count = parseInt(localStorage.getItem("pwa_visits") || "0", 10);
+    const newCount = count + 1;
+    localStorage.setItem("pwa_visits", String(newCount));
+
+    if (newCount >= 2) {
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        "standalone" in navigator &&
+        Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+      if (!isStandalone) {
+        setShowBanner(true);
+      }
+    }
+  }, [setShowBanner, isIOS]);
+
   return (
     <main className="min-h-dvh bg-background text-on-background">
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -304,6 +326,41 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          SECTION 4.5: INSTALL APP
+          Manual CTA to trigger the PWA install banner.
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="px-6 py-12">
+        <div className="max-w-md mx-auto text-center">
+          <div className="inline-flex items-center justify-center size-12 rounded-2xl bg-primary-container mb-4">
+            <span
+              className="material-symbols-outlined text-2xl text-primary"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              download
+            </span>
+          </div>
+          <h2 className="font-display text-[1.4rem] font-bold text-on-background leading-tight mb-2">
+            Take it with you
+          </h2>
+          <p className="text-sm text-on-surface-variant mb-6 max-w-xs mx-auto leading-relaxed">
+            Install AIC Church on your phone for quick access and offline use.
+          </p>
+          <button
+            onClick={() => setShowBanner(true)}
+            className="inline-flex items-center justify-center gap-2.5 bg-primary text-on-primary font-bold text-[15px] px-8 py-3.5 rounded-[1rem] transition-all active:scale-[0.97] shadow-lg shadow-primary/20"
+          >
+            Install App
+            <svg viewBox="0 0 20 20" className="w-4 h-4" fill="currentColor">
+              <path
+                fillRule="evenodd"
+                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+              />
+            </svg>
+          </button>
         </div>
       </section>
 

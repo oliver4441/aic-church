@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
 import { StatTile } from "@/components/ui/StatTile";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { Icon } from "@/components/ui/Icon";
 
 const STATS = [
   { label: "Sisters in Ministry", value: 312, icon: "diversity_3", trend: "+6 this month", trendUp: true },
@@ -28,7 +29,7 @@ export default function WomensMinistry() {
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader title="Women's Ministry" subtitle="She is clothed with strength" icon="diversity_3" iconFilled />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
         <section>
           <h2 className="text-2xl font-semibold text-on-surface mb-1 font-display">Welcome, Sister</h2>
           <p className="text-sm text-on-surface-variant">Building one another up in love</p>
@@ -47,16 +48,16 @@ export default function WomensMinistry() {
           <SectionTitle title="Upcoming Programs" action="Add" />
           <div className="flex flex-col gap-3">
             {PROGRAMS.map((p) => (
-              <NeoCard key={p.id} className="p-4 flex items-center gap-4">
+              <NeoCard key={p.id} className="p-4 flex items-center gap-4 transition-token hover:shadow-elevation-1">
                 <div className="size-12 rounded-xl neo-pressed flex items-center justify-center text-tertiary shrink-0">
-                  <span className="material-symbols-outlined">volunteer_activism</span>
+                  <Icon name="volunteer_activism" size="md" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-on-surface text-sm">{p.title}</p>
                   <p className="text-xs text-on-surface-variant mt-0.5">{p.date} &middot; {p.time}</p>
                   <p className="text-xs text-on-surface-variant">{p.loc}</p>
                 </div>
-                <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                <Icon name="chevron_right" size="md" className="text-on-surface-variant" />
               </NeoCard>
             ))}
           </div>

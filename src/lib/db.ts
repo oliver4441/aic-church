@@ -145,6 +145,13 @@ export async function syncNow() {
       await db.mutations.update(m.id, { status: "failed" });
     }
   }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("aac:sync-change"));
+  }
+}
+
+export async function getPendingCount(): Promise<number> {
+  return db.mutations.where("status").equals("pending").count();
 }
 
 if (typeof window !== "undefined") {
