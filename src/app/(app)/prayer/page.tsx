@@ -1,73 +1,125 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NeoCard } from "@/components/ui/NeoCard";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useToast } from "@/components/ui/Toast";
 import { getUser } from "@/lib/auth";
+import { useLanguage } from "@/context/LanguageContext";
 
-const PRAYER_WALL = [
-  { id: 1, name: "Sister Grace", request: "Healing for my mother who is in hospital", time: "2h ago", prayed: 24, anonymous: false },
-  { id: 2, name: "Anonymous", request: "Pray for my job interview next week", time: "5h ago", prayed: 18, anonymous: true },
-  { id: 3, name: "Brother Daniel", request: "Safe travel for our mission team going to Mombasa", time: "1d ago", prayed: 31, anonymous: false },
-  { id: 4, name: "Sister Faith", request: "Provision for school fees for my children", time: "1d ago", prayed: 15, anonymous: false },
-  { id: 5, name: "Anonymous", request: "Strength during this difficult season of grief", time: "2d ago", prayed: 42, anonymous: true },
-  { id: 6, name: "Brother Peter", request: "Marriage restoration and reconciliation", time: "3d ago", prayed: 38, anonymous: false },
+interface PrayerItem {
+  id: number;
+  name: string;
+  request: string;
+  time: string;
+  prayed: number;
+  anonymous: boolean;
+  category: string;
+  answered: boolean;
+  testimony?: string;
+}
+
+const INITIAL_WALL: PrayerItem[] = [
+  { id: 1, name: "Sister Grace", request: "Healing for my mother who is in hospital", time: "2h ago", prayed: 24, anonymous: false, category: "healing", answered: false },
+  { id: 2, name: "Anonymous", request: "Pray for my job interview next week", time: "5h ago", prayed: 18, anonymous: true, category: "provision", answered: false },
+  { id: 3, name: "Brother Daniel", request: "Safe travel for our mission team going to Mombasa", time: "1d ago", prayed: 31, anonymous: false, category: "guidance", answered: true, testimony: "Praise God! The team arrived safely and 15 people accepted Christ during the crusade!" },
+  { id: 4, name: "Sister Faith", request: "Provision for school fees for my children", time: "1d ago", prayed: 15, anonymous: false, category: "provision", answered: false },
+  { id: 5, name: "Anonymous", request: "Strength during this difficult season of grief", time: "2d ago", prayed: 42, anonymous: true, category: "other", answered: false },
 ];
 
 const CATEGORIES = [
-  { id: "healing", label: "Healing", icon: "healing" },
-  { id: "provision", label: "Provision", icon: "volunteer_activism" },
-  { id: "guidance", label: "Guidance", icon: "explore" },
-  { id: "relationships", label: "Relationships", icon: "favorite" },
-  { id: "salvation", label: "Salvation", icon: "church" },
-  { id: "other", label: "Other", icon: "more_horiz" },
+  { id: "all", labelEn: "All", labelSw: "Yote", icon: "select_all" },
+  { id: "healing", labelEn: "Healing", labelSw: "Uponyaji", icon: "healing" },
+  { id: "provision", labelEn: "Provision", labelSw: "Riziki", icon: "volunteer_activism" },
+  { id: "guidance", labelEn: "Guidance", labelSw: "Uongozi", icon: "explore" },
+  { id: "answered", labelEn: "Answered 🙏", labelSw: "Yaliyojibiwa 🙏", icon: "task_alt" },
 ];
 
 export default function PrayerPage() {
+  const { t, language } = useLanguage();
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [category, setCategory] = useState("");
+  const [testimonySheetOpen, setTestimonySheetOpen] = useState(false);
+  const [selectedPrayerId, setSelectedPrayerId] = useState<number | null>(null);
+  const [testimonyText, setTestimonyText] = useState("");
+
+  const [category, setCategory] = useState("all");
   const [request, setRequest] = useState("");
+  const [requestCategory, setRequestCategory] = useState("healing");
   const [anonymous, setAnonymous] = useState(false);
-  const [wall, setWall] = useState(PRAYER_WALL);
+
+  const [wall, setWall] = useState<PrayerItem[]>(INITIAL_WALL);
   const toast = useToast();
   const user = getUser();
 
-  function handleSubmit() {
+  useEffect(() => {
+    const saved = localStorage.getItem("aic_prayer_wall");
+    if (saved) {
+      try { setWall(JSON.parse(saved)); } catch {}
+    }
+  }, []);
+
+  const saveWall = (updated: PrayerItem[]) => {
+    setWall(updated);
+    localStorage.setItem("aic_prayer_wall", JSON.stringify(updated));
+  };
+
+  function handleSubmitRequest() {
     if (!request.trim()) {
-      toast.error("Please write your prayer request");
+      toast.error(language === "sw" ? "Tafadhali andika ombi lako" : "Please write your prayer request");
       return;
     }
 
-    const newRequest = {
+    const newRequest: PrayerItem = {
       id: Date.now(),
-      name: anonymous ? "Anonymous" : user?.name?.split(" ")[0] || "Member",
+      name: anonymous ? (language === "sw" ? "Bila Jina" : "Anonymous") : user?.name?.split(" ")[0] || "Member",
       request: request.trim(),
-      time: "Just now",
+      time: language === "sw" ? "Hivi sasa" : "Just now",
       prayed: 0,
       anonymous,
+      category: requestCategory,
+      answered: false,
     };
 
-    setWall([newRequest, ...wall]);
+    saveWall([newRequest, ...wall]);
     setSheetOpen(false);
     setRequest("");
-    setCategory("");
     setAnonymous(false);
-    toast.success("Prayer request shared with the community 🙏");
+    toast.success(language === "sw" ? "Ombi lako limeshirikiwa na kanisa 🙏" : "Prayer request shared with the community 🙏");
   }
 
   function handlePray(id: number) {
-    setWall((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, prayed: p.prayed + 1 } : p))
-    );
-    toast.success("🙏 Prayer noted");
+    const updated = wall.map((p) => (p.id === id ? { ...p, prayed: p.prayed + 1 } : p));
+    saveWall(updated);
+    toast.success(language === "sw" ? "🙏 Ombi limeandikwa" : "🙏 Prayer noted");
   }
+
+  function handleOpenTestimony(id: number) {
+    setSelectedPrayerId(id);
+    setTestimonySheetOpen(true);
+  }
+
+  function handleAddTestimony() {
+    if (!selectedPrayerId || !testimonyText.trim()) return;
+    const updated = wall.map((p) =>
+      p.id === selectedPrayerId ? { ...p, answered: true, testimony: testimonyText.trim() } : p
+    );
+    saveWall(updated);
+    setTestimonySheetOpen(false);
+    setTestimonyText("");
+    setSelectedPrayerId(null);
+    toast.success(language === "sw" ? "🙌 Ushuhuda umehifadhiwa! Mungu aitukuzwe!" : "🙌 Praise Testimony saved! Glory to God!");
+  }
+
+  const filteredWall = wall.filter((item) => {
+    if (category === "all") return true;
+    if (category === "answered") return item.answered;
+    return item.category === category && !item.answered;
+  });
 
   return (
     <main className="min-h-screen bg-background text-on-background pb-24">
       <PageHeader
-        title="Prayer Requests"
+        title={t("prayerWallTitle")}
         icon="volunteer_activism"
         action={
           <button
@@ -80,36 +132,82 @@ export default function PrayerPage() {
         }
       />
 
-      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-6 animate-page-enter">
+      <div className="px-6 pt-6 max-w-2xl mx-auto flex flex-col gap-5 animate-page-enter">
         <section>
-          <h2 className="text-2xl font-semibold text-on-surface mb-1">Prayer Wall</h2>
+          <h2 className="text-2xl font-semibold text-on-surface mb-1">{t("prayerWallTitle")}</h2>
           <p className="text-sm text-on-surface-variant">
-            Lift one another up in prayer. {wall.length} requests shared.
+            {t("prayerWallSubtitle")} {wall.length} {language === "sw" ? "maombi yameshirikiwa." : "requests shared."}
           </p>
         </section>
 
-        {/* Prayer requests */}
+        {/* Category Filter Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setCategory(cat.id)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 flex items-center gap-1.5 transition-all neo-raised neo-interactive ${
+                category === cat.id ? "bg-primary text-on-primary" : "bg-surface text-on-surface-variant"
+              }`}
+              type="button"
+            >
+              <span className="material-symbols-outlined text-base">{cat.icon}</span>
+              {language === "sw" ? cat.labelSw : cat.labelEn}
+            </button>
+          ))}
+        </div>
+
+        {/* Prayer Feed */}
         <div className="flex flex-col gap-3 stagger-children">
-          {wall.map((p) => (
-            <NeoCard key={p.id} className="p-4">
+          {filteredWall.map((p) => (
+            <NeoCard key={p.id} className={`p-4 ${p.answered ? "border-l-4 border-emerald-500 bg-emerald-500/5" : ""}`}>
               <div className="flex items-start gap-3">
-                <div className="size-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-lg">volunteer_activism</span>
+                <div className={`size-10 rounded-full flex items-center justify-center shrink-0 ${
+                  p.answered ? "bg-emerald-100 text-emerald-800" : "bg-tertiary-container text-on-tertiary-container"
+                }`}>
+                  <span className="material-symbols-outlined text-lg">
+                    {p.answered ? "task_alt" : "volunteer_activism"}
+                  </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center justify-between mb-1">
                     <p className="font-semibold text-on-surface text-sm">{p.name}</p>
                     <span className="text-[10px] text-on-surface-variant">{p.time}</span>
                   </div>
-                  <p className="text-sm text-on-surface leading-relaxed">{p.request}</p>
-                  <button
-                    onClick={() => handlePray(p.id)}
-                    className="mt-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full neo-raised neo-interactive text-xs font-semibold text-tertiary"
-                    type="button"
-                  >
-                    <span className="material-symbols-outlined text-sm">volunteer_activism</span>
-                    Prayed ({p.prayed})
-                  </button>
+
+                  <p className="text-sm text-on-surface leading-relaxed mb-2">{p.request}</p>
+
+                  {p.answered && p.testimony && (
+                    <div className="my-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-on-surface">
+                      <p className="font-bold text-emerald-700 flex items-center gap-1 mb-1">
+                        <span className="material-symbols-outlined text-sm">auto_awesome</span>
+                        {t("shareTestimony")}:
+                      </p>
+                      <p className="italic">{p.testimony}</p>
+                    </div>
+                  )}
+
+                  <div className="mt-3 flex items-center justify-between pt-2 border-t border-outline-variant/50">
+                    <button
+                      onClick={() => handlePray(p.id)}
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full neo-raised neo-interactive text-xs font-semibold text-tertiary"
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-sm">volunteer_activism</span>
+                      {t("prayedCount")} ({p.prayed})
+                    </button>
+
+                    {!p.answered && (
+                      <button
+                        onClick={() => handleOpenTestimony(p.id)}
+                        className="text-xs text-emerald-600 font-semibold hover:underline flex items-center gap-1"
+                        type="button"
+                      >
+                        <span className="material-symbols-outlined text-sm">task_alt</span>
+                        {t("markAnswered")}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             </NeoCard>
@@ -117,25 +215,25 @@ export default function PrayerPage() {
         </div>
       </div>
 
-      {/* Submit prayer request bottom sheet */}
-      <BottomSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Share a Prayer Request">
+      {/* Share Request Sheet */}
+      <BottomSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title={t("sharePrayerRequest")}>
         <div className="flex flex-col gap-4">
           <div>
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant block mb-2">
-              Category
+              {t("category")}
             </label>
             <div className="grid grid-cols-3 gap-2">
-              {CATEGORIES.map((c) => (
+              {CATEGORIES.filter((c) => c.id !== "all" && c.id !== "answered").map((c) => (
                 <button
                   key={c.id}
-                  onClick={() => setCategory(c.id)}
-                  className={`p-3 rounded-xl neo-raised neo-interactive flex flex-col items-center gap-1 ${
-                    category === c.id ? "bg-primary text-on-primary" : "text-on-surface-variant"
+                  onClick={() => setRequestCategory(c.id)}
+                  className={`p-2.5 rounded-xl neo-raised neo-interactive flex flex-col items-center gap-1 ${
+                    requestCategory === c.id ? "bg-primary text-on-primary" : "text-on-surface-variant"
                   }`}
                   type="button"
                 >
-                  <span className="material-symbols-outlined text-lg">{c.icon}</span>
-                  <span className="text-[10px] font-semibold">{c.label}</span>
+                  <span className="material-symbols-outlined text-base">{c.icon}</span>
+                  <span className="text-[10px] font-semibold">{language === "sw" ? c.labelSw : c.labelEn}</span>
                 </button>
               ))}
             </div>
@@ -143,34 +241,58 @@ export default function PrayerPage() {
 
           <div>
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant block mb-2">
-              Your Request
+              {t("yourRequest")}
             </label>
             <textarea
               value={request}
               onChange={(e) => setRequest(e.target.value)}
               rows={4}
-              placeholder="Share what's on your heart..."
-              className="w-full px-4 py-3 rounded-xl neo-pressed bg-background text-on-surface outline-none resize-none placeholder:text-on-surface-variant/50"
+              placeholder={language === "sw" ? "Andika kilicho moyoni mwako..." : "Share what's on your heart..."}
+              className="w-full px-4 py-3 rounded-xl neo-pressed bg-background text-on-surface outline-none resize-none placeholder:text-on-surface-variant/50 text-sm"
             />
           </div>
 
           <label className="flex items-center gap-3 cursor-pointer">
-            <div
-              className={`w-10 h-6 rounded-full transition-colors ${anonymous ? "bg-primary" : "bg-surface-container-highest"}`}
-            >
-              <div
-                className={`size-5 rounded-full bg-on-primary shadow transition-transform mt-0.5 ml-0.5 ${anonymous ? "translate-x-4" : ""}`}
-              />
-            </div>
-            <span className="text-sm text-on-surface">Submit anonymously</span>
+            <input
+              type="checkbox"
+              checked={anonymous}
+              onChange={(e) => setAnonymous(e.target.checked)}
+              className="accent-primary size-4"
+            />
+            <span className="text-xs font-semibold text-on-surface">{t("anonymous")}</span>
           </label>
 
           <button
-            onClick={handleSubmit}
-            className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl"
+            onClick={handleSubmitRequest}
+            className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl neo-raised neo-interactive"
             type="button"
           >
-            Share Prayer Request
+            {t("submit")}
+          </button>
+        </div>
+      </BottomSheet>
+
+      {/* Share Praise Testimony Sheet */}
+      <BottomSheet open={testimonySheetOpen} onClose={() => setTestimonySheetOpen(false)} title={t("shareTestimony")}>
+        <div className="flex flex-col gap-4">
+          <p className="text-xs text-on-surface-variant">
+            {language === "sw"
+              ? "Shiriki jinsi Mungu alivyojibu maombi haya ili kuwatia moyo wengine!"
+              : "Share how God answered this prayer to encourage the community!"}
+          </p>
+          <textarea
+            value={testimonyText}
+            onChange={(e) => setTestimonyText(e.target.value)}
+            rows={4}
+            placeholder={language === "sw" ? "Andika ushuhuda wako wa sifa..." : "Write your praise testimony..."}
+            className="w-full px-4 py-3 rounded-xl neo-pressed bg-background text-on-surface outline-none resize-none text-sm"
+          />
+          <button
+            onClick={handleAddTestimony}
+            className="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl neo-raised neo-interactive"
+            type="button"
+          >
+            {t("shareTestimony")}
           </button>
         </div>
       </BottomSheet>
