@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { Breadcrumb } from "./Breadcrumb";
+import { LanguageToggle } from "./LanguageToggle";
 
 interface BreadcrumbItem {
   label: string;
@@ -15,10 +16,11 @@ interface PageHeaderProps {
   iconFilled?: boolean;
   backHref?: string;
   action?: React.ReactNode;
+  showLanguageToggle?: boolean;
   breadcrumb?: BreadcrumbItem[];
 }
 
-export function PageHeader({ title, subtitle, icon, iconFilled, backHref, action, breadcrumb }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, icon, iconFilled, backHref, action, showLanguageToggle = true, breadcrumb }: PageHeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-outline-variant px-6 py-4 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3 min-w-0">
@@ -39,7 +41,10 @@ export function PageHeader({ title, subtitle, icon, iconFilled, backHref, action
           {subtitle && <p className="text-xs text-on-surface-variant truncate">{subtitle}</p>}
         </div>
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      <div className="shrink-0 flex items-center gap-2">
+        {showLanguageToggle && <LanguageToggle />}
+        {action}
+      </div>
     </header>
   );
 }

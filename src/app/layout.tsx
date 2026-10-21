@@ -3,6 +3,7 @@ import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/shell/AppShell";
 import { PWAInstallProvider } from "@/components/pwa/PWAInstallProvider";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { InstallBanner } from "@/components/pwa/InstallBanner";
 
 const display = Fraunces({
@@ -69,12 +70,14 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body className="antialiased font-body">
-        <AppShell>
-          <PWAInstallProvider>
-            {children}
-            <InstallBanner />
-          </PWAInstallProvider>
-        </AppShell>
+        <LanguageProvider>
+          <AppShell>
+            <PWAInstallProvider>
+              {children}
+              <InstallBanner />
+            </PWAInstallProvider>
+          </AppShell>
+        </LanguageProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: `
