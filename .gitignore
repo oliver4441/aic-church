@@ -1,4 +1,11 @@
 node_modules/
 .next/
+out/
+android/app/build/
+android/.gradle/
+android/build/
+android/captures/
 .cloudflare.env
 .env*.local
+.env
+*.log
